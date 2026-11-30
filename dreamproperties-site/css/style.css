@@ -271,3 +271,9 @@ dialog{overflow-y:auto;max-height:92svh}
 
 /* fix: keep filters left, quick chips + listings in the right column */
 @media(min-width:960px){.lay{grid-template-rows:auto 1fr}.lay .side{grid-column:1;grid-row:1/span 2}.lay .qf,.lay #grid{grid-column:2}.lay #grid{min-width:0}}
+
+/* Instagram link with logo */
+.igl{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;text-decoration:none;font-weight:600}
+.igl i{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--gold2);color:#1a1408;border:2px solid #1a1408;transition:transform .45s var(--e)}
+.igl:hover i,.igl:focus-visible i{transform:rotate(-8deg) scale(1.1)}.igl svg{width:18px;height:18px}
+footer a.igl{display:flex;padding:6px 0;color:#b9bccf}footer a.igl:hover{color:var(--gold2)}

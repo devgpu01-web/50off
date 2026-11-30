@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5C518">
+<title>Chicken Craving Hub · Menu</title>
+<meta name="description" content="Shawarma, burgers, wraps, pizza, fries and fried chicken. Order from the Chicken Craving Hub menu on WhatsApp.">
+<meta property="og:title" content="Chicken Craving Hub">
+<meta property="og:description" content="Browse the full menu and order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F5C518'/%3E%3Ctext x='16' y='22' font-size='14' font-weight='900' text-anchor='middle' fill='%231a1a1a' font-family='sans-serif'%3ECCH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Bowlby+One&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="meat" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="#f7c862"/><stop offset=".4" stop-color="#da8c28"/><stop offset=".82" stop-color="#9a5212"/><stop offset="1" stop-color="#5e2f07"/></radialGradient>
+<linearGradient id="bone" x1="0" x2="1"><stop offset="0" stop-color="#d9cba8"/><stop offset=".45" stop-color="#f7f0de"/><stop offset="1" stop-color="#cdbd96"/></linearGradient>
+<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".22" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+<filter id="crisp" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 .32  0 0 0 0 .13  0 0 0 0 .02  0 0 0 1.7 -.62" result="sp"/><feComposite in="sp" in2="d" operator="in" result="s2"/><feMerge><feMergeNode in="d"/><feMergeNode in="s2"/></feMerge></filter>
+<symbol id="leg" viewBox="0 0 120 140"><rect x="53" y="98" width="14" height="30" rx="5" fill="url(#bone)" stroke="#bfae86" stroke-width="1.5"/><circle cx="50" cy="130" r="8" fill="url(#bone)" stroke="#bfae86" stroke-width="1.5"/><circle cx="70" cy="130" r="8" fill="url(#bone)" stroke="#bfae86" stroke-width="1.5"/><path d="M49 84h22l-3 18H52z" fill="#d9b06a" stroke="#9a6a2a" stroke-width="1.4"/><path d="M60 2C87 2 101 22 97 48 93 68 77 78 71 90H49C43 78 27 68 23 48 19 22 33 2 60 2Z" fill="url(#meat)" filter="url(#crisp)"/><path d="M40 32C48 40 52 52 50 66M73 26C66 38 66 50 70 62M58 14C61 22 61 30 58 38" stroke="#5e2f07" stroke-width="2.4" fill="none" opacity=".4" stroke-linecap="round"/><g fill="#ffe7a6" opacity=".55"><ellipse cx="36" cy="46" rx="3.2" ry="1.7"/><ellipse cx="82" cy="40" rx="3" ry="1.6"/><ellipse cx="62" cy="62" rx="2.6" ry="1.4"/><ellipse cx="46" cy="22" rx="2.6" ry="1.4"/></g><ellipse cx="44" cy="26" rx="14" ry="7" fill="#fff" opacity=".3" transform="rotate(-28 44 26)"/></symbol>
+<symbol id="nug" viewBox="0 0 60 50"><path d="M9 30C5 20 13 10 23 11 28 3 41 3 46 10 56 10 59 22 53 30 57 40 47 46 37 43 29 49 15 45 15 37 10 37 9 34 9 30Z" fill="url(#meat)" filter="url(#crisp)"/><path d="M22 20C26 24 27 30 25 34M38 17C36 23 37 28 40 32" stroke="#5e2f07" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round"/><ellipse cx="24" cy="16" rx="8" ry="4" fill="#fff" opacity=".3" transform="rotate(-20 24 16)"/></symbol>
+</defs></svg>
+<div class="prog" id="prog"></div>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="#top"><img class="logo" src="img/logo.png" alt="" onload="this.nextElementSibling.remove()" onerror="this.remove()"><span class="bd" data-ico="leg"></span><span>Chicken Craving Hub</span></a>
+  <div class="links" id="links"><a href="#menu">Menu</a><a href="#visit">Branches</a><a href="#visit">Call us</a></div>
+  <button class="ordbtn" id="ordbtn" aria-label="Open your cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6"/></svg><span>Cart</span><b id="nc">0</b></button>
+  <button class="tog" id="tog" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</nav>
+<header class="hero" id="top">
+  <div class="hcopy">
+    <span class="doodle hi">Bhookh lagi hai?<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M3 6c14 2 26 8 37 19M40 25l-9-1M40 25l-1-10"/></svg></span>
+    <h1><span><i>Crispy.</i></span><span><i>Cheesy.</i></span><span><i class="red">Crazy good.</i></span></h1>
+    <p>Fresh chicken, burgers and shawarma, made the moment you order. Pick your branch and send it on WhatsApp.</p>
+    <div class="cta"><a class="btn big" href="#menu">Start your order</a><a class="btn ghost" href="#menu" data-pick="b">Best sellers</a></div>
+    <div class="proof"><span>Made fresh to order</span><span>4 branches in Ahmedabad</span><span>Order in a minute</span></div>
+  </div>
+  <div class="art" id="art">
+    <div class="burst" aria-hidden="true"></div>
+    <img class="hero-photo" src="img/hero-chicken.png" alt="Fried chicken" onload="this.parentNode.classList.add('photo')" onerror="this.remove()">
+    <div class="bucket" aria-hidden="true">
+      <span class="dr d1"><svg viewBox="0 0 120 140"><use href="#leg"/></svg></span><span class="dr d2"><svg viewBox="0 0 120 140"><use href="#leg"/></svg></span><span class="dr d3"><svg viewBox="0 0 120 140"><use href="#leg"/></svg></span>
+      <span class="ng n1"><svg viewBox="0 0 60 50"><use href="#nug"/></svg></span><span class="ng n2"><svg viewBox="0 0 60 50"><use href="#nug"/></svg></span>
+      <svg viewBox="0 0 320 340"><defs><clipPath id="bk"><path d="M52 130h216l-24 192a14 14 0 0 1-14 12H90a14 14 0 0 1-14-12z"/></clipPath></defs>
+        <ellipse cx="160" cy="338" rx="118" ry="9" fill="rgba(0,0,0,.28)"/>
+        <g clip-path="url(#bk)"><rect width="320" height="340" fill="#D62828"/><g stroke="#fff" stroke-width="34"><line x1="96" y1="120" x2="112" y2="340"/><line x1="160" y1="120" x2="160" y2="340"/><line x1="224" y1="120" x2="208" y2="340"/></g><rect width="320" height="340" fill="url(#shade)"/></g>
+        <path d="M52 130h216l-24 192a14 14 0 0 1-14 12H90a14 14 0 0 1-14-12z" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="38" y="112" width="244" height="34" rx="17" fill="#fff" stroke="#1a1a1a" stroke-width="6"/><rect x="44" y="118" width="232" height="10" rx="5" fill="url(#shade)" opacity=".5"/>
+        <circle cx="160" cy="236" r="52" fill="#F5C518" stroke="#1a1a1a" stroke-width="6"/><text x="160" y="248" text-anchor="middle" font-size="34" font-weight="900" fill="#1a1a1a" font-family="inherit" letter-spacing="-1.5">CCH</text></svg>
+      <img class="blogo" src="img/logo.png" alt="" onerror="this.remove()">
+    </div>
+    <span class="fl2 c1" data-ico="chili"></span><span class="fl2 c2" data-ico="flame"></span><span class="doodle tapme" aria-hidden="true"><svg viewBox="0 0 48 30"><path d="M40 26C26 26 12 18 6 5M6 5l1 11M6 5l10 4"/></svg>Tap the bucket!</span><i class="steam s1"></i><i class="steam s2"></i><i class="steam s3"></i>
+    <div class="stick star"><svg viewBox="0 0 100 100"><polygon points="100.0,50.0 91.2,58.2 96.2,69.1 84.9,73.3 85.4,85.4 73.3,84.9 69.1,96.2 58.2,91.2 50.0,100.0 41.8,91.2 30.9,96.2 26.7,84.9 14.6,85.4 15.1,73.3 3.8,69.1 8.8,58.2 0.0,50.0 8.8,41.8 3.8,30.9 15.1,26.7 14.6,14.6 26.7,15.1 30.9,3.8 41.8,8.8 50.0,0.0 58.2,8.8 69.1,3.8 73.3,15.1 85.4,14.6 84.9,26.7 96.2,30.9 91.2,41.8" fill="#D62828" stroke="#1a1a1a" stroke-width="3"/></svg><span>Hot &amp;<br>fresh</span></div>
+  </div>
+</header>
+<div class="awning" aria-hidden="true"></div>
+<nav class="bar" id="bar" aria-label="Menu categories"><div class="bar-in" id="cats"></div></nav>
+<main id="menu">
+  <section class="crave"><h2>What are you craving?</h2><div class="tiles" id="tiles"></div><input id="q" type="search" placeholder="Craving something? Type it here" aria-label="Search the menu" enterkeyhint="search" autocomplete="off"></section>
+  <div id="list"></div>
+  <p id="none" hidden>Hmm, nothing like that. Try “zinger” or “cheese”, or clear the filters.</p>
+</main>
+<footer id="visit">
+  <p class="bye">Phir milenge! Stay crispy.</p>
+  <b>Chicken Craving Hub</b>
+  <div class="branches" id="branches"></div>
+  <p class="own" id="owners"></p>
+</footer>
+<div class="zcredit" id="credit">
+  <a class="zlink" href="https://instagram.com/zyrac__" target="_blank" rel="noopener" aria-label="Built by Zyrac, Instagram zyrac__">
+    <span class="spit" aria-hidden="true"><i class="heat"></i><i class="cone"></i><i class="slice"></i><i class="heat r"></i></span>
+    <span class="zt">Built by <b>Zyrac</b></span><span class="zh">@zyrac__</span>
+  </a>
+  <small class="copy">© 2026 Chicken Craving Hub</small>
+</div>
+<button class="cartbar" id="cartbar" type="button" aria-label="Open your cart" aria-hidden="true" tabindex="-1"><span id="cc"></span><span id="ct"></span></button>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Customise your item" hidden></section>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your cart" hidden></aside>
+<script src="menu.js"></script>
+<script src="qr.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
