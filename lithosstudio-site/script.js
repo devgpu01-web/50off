@@ -1,0 +1,76 @@
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],V=['home','about','portfolio','contact'];
+const S=[['Statuario Marble','t-marble','Soft grey veining on white'],['Honey Onyx','t-onyx','Backlit, translucent amber'],['Travertine','t-trav','Warm, honed, timeless'],['Quartzite','t-quartz','Dark, dense, crystalline'],['Smoked Oak','t-wood','Fluted & brushed timber'],['Brushed Bronze','t-metal','Hand-finished metal inlays']];
+const P=[['Aurelian Residence','Residential','Bodakdev, Ahmedabad','4,800 sq ft','Statuario marble, brushed bronze, fluted oak','t-marble'],['The Onyx House','Villas','Shela, Ahmedabad','7,200 sq ft','Honey onyx, travertine, smoked glass','t-onyx'],['Maison Travertine','Residential','Satellite, Ahmedabad','3,600 sq ft','Honed travertine, lime plaster, walnut','t-trav'],['Noir Clinic','Commercial','SG Highway','2,400 sq ft','Dark quartzite, bronze, ribbed glass','t-quartz'],['Timber & Brass Café','Hospitality','Prahlad Nagar','1,900 sq ft','Smoked oak, brass, terrazzo','t-wood'],['Gilded Showroom','Commercial','CG Road','3,100 sq ft','Brushed metal, black marble, mirror','t-metal'],['Surface Atelier','Surfaces','Ahmedabad','—','Curated slab library','t-night'],['Villa Calacatta','Villas','Gandhinagar','8,500 sq ft','Calacatta, onyx, bronze inlays','t-marble']];
+const IC=['M25 92V48A25 25 0 0 1 75 48V92ZM50 23V92M25 62H75','M50 4V34M26 66Q50 22 74 66ZM45 72a5 5 0 1 0 10 0a5 5 0 1 0-10 0','M24 88V58Q24 42 40 42H60Q76 42 76 58V88M18 72H82M28 88V97M72 88V97','M38 96L43 72H57L62 96ZM50 72Q28 52 40 24Q62 46 50 72M50 72Q76 56 68 30Q46 46 50 72','M18 56H82M28 56V92M72 56V92M42 56Q36 36 46 28H54Q64 36 58 56','M20 20H80V80H20ZM29 29H71V71H29ZM29 63L45 47L56 58L63 52L71 61'];const ic=i=>`<svg class="ic" viewBox="0 0 100 100"><path pathLength="1" d="${IC[i%IC.length]}"/></svg>`;$('#ab').innerHTML=ic(3);
+$('#rail').innerHTML=S.map((s,i)=>`<div class="sw rv"><div class="t ${s[1]}">${ic(i)}</div><h3>${s[0]}</h3><span>${s[2]}</span></div>`).join('');
+
+const cats=['All',...new Set(P.map(p=>p[1]))];$('#chips').innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
+$('#grid').innerHTML=P.map((p,i)=>`<div class="it rv" data-c="${p[1]}" data-i="${i}" tabindex="0"><div class="t ${p[5]}">${ic(i)}</div><h3>${p[0]}</h3><span>${p[1]} · ${p[2]}</span></div>`).join('');
+$('#chips').onclick=e=>{const c=e.target.dataset.c;if(!c)return;$$('.chip').forEach(x=>x.classList.toggle('on',x===e.target));$$('.it').forEach(i=>i.classList.toggle('x',c!='All'&&i.dataset.c!=c))};
+const lb=$('#lb'),open=i=>{const p=P[i];$('#lt').className='t '+p[5];$('#lt').innerHTML=ic(i);$('#lc').textContent=p[1];$('#ln').textContent=p[0];$('#ld').innerHTML=`<dt>Location</dt><dd>${p[2]}</dd><dt>Area</dt><dd>${p[3]}</dd><dt>Materials</dt><dd>${p[4]}</dd>`;lb.classList.add('on')};
+$('#grid').onclick=e=>{const i=e.target.closest('.it');if(i)open(i.dataset.i)};$('#grid').onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.i)open(e.target.dataset.i)};
+$('#lx').onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('on')});
+
+/* router */
+function show(){let h=location.hash.slice(1);if(!V.includes(h))h='home';$$('.view').forEach(v=>v.classList.toggle('on',v.id==h));document.body.dataset.v=h;scrollTo(0,0);$$('nav a:not(.btn)').forEach(a=>a.classList.toggle('act',a.hash=='#'+h));document.body.classList.remove('mo')}
+addEventListener('hashchange',show);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.hash;if(h=='#'+document.body.dataset.v){document.body.classList.remove('mo');return}const w=$('#wipe');document.body.classList.remove('mo');w.className='on';setTimeout(()=>location.hash=h,600);setTimeout(()=>w.className='out',700);setTimeout(()=>w.className='rs',1400);setTimeout(()=>w.className='',1450)});
+$('.bg').onclick=()=>document.body.classList.toggle('mo');
+/* reveal + scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(x=>io.observe(x));
+const hd=$('header');let ly=0;const P2=$$('[data-p]');
+addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('sc',y>40);hd.classList.toggle('hd',y>ly&&y>300);ly=y;P2.forEach(el=>el.style.translate=`0 ${y*el.dataset.p}px`)},{passive:true});
+/* preloader */
+const pre=$('#pre');let seen=0;try{seen=sessionStorage.getItem('ls')}catch(e){}
+function end(){document.body.classList.add('rd')}
+if(seen){pre.remove();end()}else{const bar=$('.bar i'),n=$('#pre b'),t0=performance.now(),D=2200;(function f(t){const p=Math.min((t-t0)/D,1),q=1-Math.pow(1-p,3);bar.style.transform=`scaleX(${q})`;n.textContent=Math.round(q*100)+'%';if(p<1)requestAnimationFrame(f);else{pre.classList.add('go');setTimeout(end,500);setTimeout(()=>pre.remove(),1500);try{sessionStorage.setItem('ls',1)}catch(e){}}})(t0)}
+const rmE=$('.room');if(rmE){const NS='http://www.w3.org/2000/svg',sv=$('.rm',rmE),nz=(i,s)=>Math.sin(i*1.3+s)*.6+Math.sin(i*.41+s*2.3)*.4;
+const tr=(el,amp,s,ox,oy)=>{const subs=el.tagName=='path'?el.getAttribute('d').split(/(?=M)/):[null];let d='';subs.forEach((sb,k)=>{let q=el;if(sb){q=document.createElementNS(NS,'path');q.setAttribute('d',sb);sv.appendChild(q)}const L=q.getTotalLength(),n=Math.max(2,Math.ceil(L/18));for(let i=0;i<=n;i++){const p=q.getPointAtLength(L*i/n);d+=(i?'L':'M')+(p.x+nz(i+k*3,s)*amp+ox).toFixed(1)+' '+(p.y+nz(i+k*3,s+4)*amp+oy).toFixed(1)}if(sb)q.remove()});return d};
+const mk=(d,c,el)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class',c);const t=el.getAttribute('transform');if(t)p.setAttribute('transform',t);return p};
+$$('.f',sv).forEach((el,i)=>{const fl=mk(tr(el,2.5,i,3,2.5)+'Z','fl',el);fl.setAttribute('fill',el.getAttribute('fill'));const s2=mk(tr(el,2,i*3+2,-1.5,1),'st2',el),st=mk(tr(el,1.5,i*2+1,0,0),'st',el);st.setAttribute('pathLength',1);st.style.setProperty('--d',(i*.03)+'s');el.replaceWith(fl,s2,st)});
+$$('.ln',sv).forEach((el,i)=>{const p=mk(tr(el,1.3,i+9,0,0),'ln',el),sy=el.getAttribute('style');if(sy)p.setAttribute('style',sy);el.replaceWith(p)});
+const lt=$('.lts');lt.onclick=()=>{const d=rmE.classList.toggle('dim');lt.setAttribute('aria-pressed',d);lt.textContent=d?'Lights on':'Lights off'}}
+/* enhancements */
+const PL=[{n:'Quiet Stone',m:'Travertine · oak · bouclé · brass',d:'Soft, sunlit and calm. A restrained palette that lets texture do the talking.',wall:'#d8cfc0',floor:'#8a6d4b',sofa:'#efe8da',acc:'#b8925a',rug:'#9a8a74',door:'#6b5a45',glow:'#f3dfb5',chair:'#a8814f',line:'#6b5a45'},
+{n:'Emerald Salon',m:'Emerald lacquer · smoked oak · velvet · gold',d:'Deep, theatrical and warm. Made for evenings and long conversations.',wall:'#1f3b33',floor:'#3b2a1c',sofa:'#e6dcc8',acc:'#c99a3a',rug:'#7d2b36',door:'#1f5a47',glow:'#e9b77a',chair:'#b85c3a',line:'#d9bb85'},
+{n:'Terracotta Warm',m:'Lime plaster · walnut · velvet · copper',d:'Earthy and generous, with a Mediterranean glow.',wall:'#c9a07f',floor:'#6a432b',sofa:'#f0e6d6',acc:'#b85c3a',rug:'#a8502f',door:'#7a3a22',glow:'#f6d9a8',chair:'#8f4128',line:'#5a3320'},
+{n:'Noir & Gold',m:'Black marble · bronze · leather · gold leaf',d:'Dramatic, dark and precise, with light used like jewellery.',wall:'#1b1a1c',floor:'#2a2420',sofa:'#3a3a40',acc:'#d9bb85',rug:'#4a4440',door:'#0f0f10',glow:'#c9a468',chair:'#6a5a3a',line:'#d9bb85'},
+{n:'Onyx Honey',m:'Honey onyx · travertine · brass · linen',d:'Backlit amber stone and soft linen. Luminous, never loud.',wall:'#e7dcc4',floor:'#7a4a1c',sofa:'#f3ead8',acc:'#d09040',rug:'#a97b43',door:'#8a5424',glow:'#f6c77a',chair:'#c98a3c',line:'#7a4a1c'},
+{n:'Marble Calm',m:'Calacatta · brushed steel · wool · glass',d:'Cool, bright and gallery-like. Clean lines, quiet light.',wall:'#eceae5',floor:'#bfb8ac',sofa:'#cfd3d6',acc:'#8a8f94',rug:'#d8d2c6',door:'#9aa3a8',glow:'#fff1cf',chair:'#7d8790',line:'#8a8f94'}];
+const R=`<svg class="rmz" viewBox="0 0 400 280" aria-hidden="true"><rect class="w" width="400" height="190"/><path class="fx" d="M0 190H400V280H0Z"/><rect class="tr" y="172" width="400" height="18"/><path class="gl" d="M40 172V82A32 32 0 0 1 104 82V172Z"/><path class="ln" d="M72 50V172M40 114H104"/><path class="dr" d="M300 190V72A34 34 0 0 1 368 72V190Z"/><path class="ln" d="M312 190V80A22 22 0 0 1 356 80V190"/><circle class="kn" cx="356" cy="132" r="3"/><rect class="fr" x="150" y="56" width="70" height="60"/><circle class="ac" cx="176" cy="84" r="13"/><path class="pc" d="M158 110A24 24 0 0 1 206 110Z"/><ellipse class="rg" cx="200" cy="238" rx="124" ry="26"/><rect class="so" x="140" y="120" width="120" height="34" rx="12"/><rect class="so" x="132" y="142" width="136" height="48" rx="10"/><rect class="so2" x="122" y="136" width="22" height="54" rx="9"/><rect class="so2" x="256" y="136" width="22" height="54" rx="9"/><path class="ch" d="M304 264V216Q304 198 320 198H344Q360 198 360 216V264Z"/><rect class="ch" x="298" y="238" width="68" height="26" rx="10"/><path class="ln" d="M200 0V30"/><path class="br" d="M184 46Q200 22 216 46Z"/><circle class="bl" cx="200" cy="50" r="5"/><path class="pt" d="M18 190L22 168H44L48 190Z"/><path class="lf" d="M33 168Q12 140 22 110Q44 140 33 168M33 168Q56 146 52 116Q28 142 33 168"/></svg>`;
+const PJ=[{n:'Aurelian Residence',loc:'Bodakdev, Ahmedabad',area:'4,800 sq ft',wk:'16 weeks',mats:'Statuario marble · brushed bronze · fluted oak',d:'A closed-off, dated layout opened into one light-filled living space.',pal:0,before:'',after:''},
+{n:'The Onyx House',loc:'Shela, Ahmedabad',area:'7,200 sq ft',wk:'22 weeks',mats:'Honey onyx · travertine · smoked glass',d:'A bare villa shell turned into a warm, backlit stone lounge.',pal:4,before:'',after:''},
+{n:'Maison Travertine',loc:'Satellite, Ahmedabad',area:'3,600 sq ft',wk:'14 weeks',mats:'Honed travertine · lime plaster · walnut',d:'Flat white walls replaced with texture, timber and earthy colour.',pal:2,before:'',after:''},
+{n:'Noir Clinic',loc:'SG Highway, Ahmedabad',area:'2,400 sq ft',wk:'10 weeks',mats:'Dark quartzite · bronze · ribbed glass',d:'A plain clinic reworked into a calm, dark and precise space.',pal:3,before:'',after:''}];
+const bs=$('#bsl'),bin=$('#bin');let pi=0,bseen=0,raf=0;
+const setP=v=>{bs.style.setProperty('--p',v+'%');bin.value=v};
+const sweep=()=>{cancelAnimationFrame(raf);const t0=performance.now();(function f(n){const q=Math.min((n-t0)/1500,1);setP(100-52*(1-Math.pow(1-q,3)));if(q<1)raf=requestAnimationFrame(f)})(t0)};
+const lay=(el,src,raw,p)=>{if(src){el.innerHTML='<img src="'+src+'" alt="" style="width:100%;height:100%;object-fit:cover">';return}el.innerHTML=R.replace('class="rmz"','class="rmz'+(raw?' raw':'')+'"');if(!raw)['wall','floor','sofa','acc','rug','door','glow','chair','line'].forEach(k=>el.style.setProperty('--'+k,p[k]))};
+const sel=i=>{pi=i;const j=PJ[i];lay($('#aft'),j.after,0,PL[j.pal]);lay($('#bef'),j.before,1);$$('.bt',$('#bat')).forEach((b,k)=>{b.classList.toggle('on',k==i);b.setAttribute('aria-selected',k==i)});$('#bad').innerHTML=`<div><span>Location</span>${j.loc}</div><div><span>Area</span>${j.area}</div><div><span>Duration</span>${j.wk}</div><div style="grid-column:1/-1"><span>Materials</span>${j.mats}</div><div style="grid-column:1/-1"><span>The change</span>${j.d}</div>`;bseen?sweep():setP(100)};
+$('#bat').innerHTML=PJ.map((j,i)=>`<button class="bt" role="tab" data-i="${i}"><b>0${i+1}</b><span>${j.n}<small>${j.loc.split(',')[0]} · ${j.area}</small></span></button>`).join('');
+$('#bat').onclick=e=>{const b=e.target.closest('.bt');if(b)sel(+b.dataset.i)};
+bin.oninput=e=>{cancelAnimationFrame(raf);setP(e.target.value);$('#hint').style.opacity=0};
+sel(0);new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();bseen=1;sweep()},{threshold:.45}).observe(bs);
+const setNote=t=>{const n=$('#note');if(n)n.value=t};
+$('#toWork').onclick=()=>$('#work').scrollIntoView({behavior:'smooth',block:'start'});
+/* brief form */
+const fm=$('#fm'),sts=$$('.st',fm),B={};let stp=0;
+const go2=n=>{stp=n;sts.forEach((x,i)=>x.classList.toggle('on',i==n));$('.stp i',fm).style.width=((n+1)/3*100)+'%';$('#sn').textContent=n+1;$('#bk').style.visibility=n?'visible':'hidden';$('#nx').textContent=n==2?'Send my brief':'Continue';$('#ok').textContent=''};
+fm.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;$$('.opt',o.parentElement).forEach(x=>x.classList.toggle('on',x==o));B[o.parentElement.dataset.g]=o.textContent});
+$('#bk').onclick=()=>go2(stp-1);
+$('#nx').onclick=()=>{const ok=$('#ok');if(stp==0&&!B.type)return ok.textContent='Please choose a project type.';if(stp==1&&!(B.area&&B.budget))return ok.textContent='Please choose an area and a budget.';if(stp<2)return go2(stp+1);
+const nm=$('#fn').value.trim(),ph=$('#fp').value.trim();if(!nm||!ph)return ok.textContent='Name and phone are needed so we can reach you.';
+const ct=$('#fc').value.trim(),nt=$('#note').value.trim(),msg=`Hello Lithos Studio, I'm ${nm} (${ph})${ct?' from '+ct:''}. Project: ${B.type}, ${B.area}, budget ${B.budget}.${nt?' '+nt:''}`;
+const h=document.createElement('h3');h.textContent='Thank you, '+nm.split(' ')[0]+'.';const p=document.createElement('p');p.textContent='Your brief is ready. Send it to us on Instagram and we will reply within two working days.';const ta=document.createElement('textarea');ta.readOnly=true;ta.rows=5;ta.value=msg;const bt=document.createElement('button');bt.className='btn pri';bt.textContent='Copy & open Instagram';bt.style.marginTop='18px';bt.onclick=()=>{try{navigator.clipboard.writeText(msg)}catch(e){}ta.select();window.open('https://ig.me/m/lithos_studioahm','_blank','noopener')};fm.replaceChildren(h,p,ta,bt)};
+/* lightbox nav */
+let cur=0;$('#grid').addEventListener('click',e=>{const i=e.target.closest('.it');if(i)cur=+i.dataset.i});
+const go=d=>{cur=(cur+d+P.length)%P.length;open(cur)};$('#lpv').onclick=()=>go(-1);$('#lnx').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(d<0?1:-1)},{passive:true});
+$('#lq').addEventListener('click',()=>{setNote('Interested in a project like "'+P[cur][0]+'".');lb.classList.remove('on')});
+/* testimonials, counters, progress */
+const tqs=$$('.tq');let ti=0;setInterval(()=>{tqs[ti].classList.remove('on');ti=(ti+1)%tqs.length;tqs[ti].classList.add('on')},6000);
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const t=e.target,v=parseInt(t.textContent),sf=t.textContent.replace(/[0-9]/g,''),t0=performance.now();(function f(n){const q=Math.min((n-t0)/1400,1);t.textContent=Math.round(v*(1-Math.pow(1-q,3)))+sf;if(q<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});$$('.num b').forEach(b=>cio.observe(b));
+const sp=$('#sp');addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;sp.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
+
+show();
