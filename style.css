@@ -260,3 +260,14 @@ nav.o a{opacity:1;translate:0;transition-delay:calc(.3s + var(--k)*.07s)}nav a i
 @media(max-width:420px){.cr{gap:.4rem .5rem}.cr1{flex-basis:100%;order:2}.cr2{order:3}.crh{order:4}.crp{order:1}.cr{padding-top:1rem}}
 @media(prefers-reduced-motion:reduce){.crp,.crh,.crt,.crs path,.cr::after{animation:none}.crs path{stroke-dashoffset:0}}
 .crh{color:#f08aa4}
+/* ===== spa coming-soon switch ===== */
+body.spa-open .spa-soon{display:none!important}body:not(.spa-open) .spa-live{display:none!important}
+.soonb{display:inline-block;font:700 .85rem 'Gaegu';background:var(--rasp);color:var(--cream);padding:0 .5rem;border-radius:4px;margin-left:.45rem;rotate:-6deg;line-height:1.4;animation:soonp 2.2s ease-in-out infinite;vertical-align:middle}@keyframes soonp{50%{scale:1.15;rotate:3deg}}
+nav a.on .soonb,nav a:hover .soonb{background:var(--cream);color:var(--navy)}
+.soonstamp{display:inline-block;margin-left:1rem;vertical-align:middle;border:3px double var(--cream);padding:.05rem .9rem;font:800 clamp(.9rem,2.6vw,1.4rem) 'Kanit';letter-spacing:.14em;text-transform:uppercase;rotate:-6deg;animation:stmp 2.4s ease-in-out infinite}@keyframes stmp{50%{scale:1.06;rotate:-3deg}}
+.signw{position:relative}.sign{position:absolute;z-index:3;left:2%;top:0;width:34%;transform-origin:50% -18px;animation:swg 3.6s ease-in-out infinite alternate;background:var(--paper2);border:2px solid var(--navy);box-shadow:var(--hs);padding:.5rem .8rem;text-align:center;margin-top:1.4rem}
+.sign::before,.sign::after{content:'';position:absolute;top:-1.4rem;width:2px;height:1.4rem;background:var(--navy)}.sign::before{left:18%}.sign::after{right:18%}.sign b{font:800 clamp(1.1rem,3.4vw,1.7rem)/1 'Gaegu';color:var(--rasp);text-transform:uppercase;letter-spacing:.06em;display:block}
+@keyframes swg{from{rotate:-4deg}to{rotate:4deg}}
+.tubwrap{display:grid;gap:.3rem;max-width:360px;margin:0 0 1.6rem}.tubbar{height:18px;border:2px solid var(--navy);border-radius:99px;background:var(--paper2);overflow:hidden}.tubbar i{display:block;height:100%;width:30%;background:linear-gradient(90deg,#8fcfc6,#bfe3df);border-right:2px solid var(--navy);animation:tubf 4.5s ease-in-out infinite alternate}@keyframes tubf{to{width:92%}}.tubcap{font:700 1.15rem 'Gaegu';color:var(--rasp)}
+@media(prefers-reduced-motion:reduce){.soonb,.soonstamp,.sign,.tubbar i{animation:none}.tubbar i{width:60%}}
+.spa-ph .soonstamp{margin:.9rem 0 0;position:relative;z-index:1}
