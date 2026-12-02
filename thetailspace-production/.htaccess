@@ -1,0 +1,23 @@
+# Apache hardening for The Tail Space
+Options -Indexes -MultiViews
+ServerSignature Off
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+# strip junk query strings so the URL stays clean
+RewriteCond %{QUERY_STRING} .+
+RewriteRule ^(.*)$ /$1? [R=301,L]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^(.*)\.(bak|old|orig|map|md|log|sh|py)$ - [F,L]
+RewriteRule (^|/)\. - [F,L]
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+<IfModule mod_headers.c>
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=()"
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>

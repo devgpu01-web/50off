@@ -1,0 +1,7 @@
+THE TAIL SPACE: PRODUCTION BUILD
+Upload everything in this folder to your host (Netlify, Cloudflare Pages, Vercel or Apache).
+ - _headers : security headers for Netlify and Cloudflare Pages
+ - vercel.json : the same headers for Vercel
+ - .htaccess : the same headers, HTTPS and clean URLs for Apache/cPanel hosting
+To open the Cat Spa: edit config.js, set spaOpen:true, and upload that one file.
+Keep your readable source files private. Do not upload them to the website.
