@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com https://*.googleusercontent.com https://api.qrserver.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bake Incare | Home bakery in Ahmedabad</title>
+<meta name="description" content="Certified home baker Bushra Patel. Cakes, brownies and gift boxes with delivery all over Ahmedabad.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="#top" id="top"><span id="crest"></span><span>Bake Incare</span></a>
+<nav><a href="#menu">Menu</a><a href="#custom">Custom cakes</a><a href="links.html">Links</a></nav></header>
+<main>
+<section class="hero">
+ <div class="hero-copy">
+  <p class="status"><i class="dot"></i><span>Accepting Fresh Orders &bull; Ahmedabad</span></p>
+  <h1><span class="ln">Baked slowly,</span><span class="ln it">by hand,</span><span class="ln">for your table.</span></h1>
+  <p class="lede">Bushra Patel bakes every order fresh at home and delivers across Ahmedabad. 500+ orders completed, Alhamdulillah.</p>
+  <a class="btn" href="#menu">Browse the menu</a>
+  <p class="facts"><span>Certified Baker Bushra Patel</span><span>500+ Orders</span><span>All-Ahmedabad Delivery</span></p>
+ </div>
+ <div class="board" id="stage"></div>
+</section>
+<div class="divider dv" id="div1"></div>
+<section id="menu" class="menu">
+ <div class="menu-head rv"><h2>This week's bakes</h2>
+ <input id="q" type="search" placeholder="Search cakes, brownies, jars" aria-label="Search menu"></div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+ <div class="grid" id="grid"></div>
+ <p class="empty" id="empty" hidden></p>
+</section>
+<section id="custom" class="concierge rv"><div id="cico"></div><div><h2>Planning a celebration?</h2>
+<p>Tell Bushra the date, size and flavours. Custom and tiered cakes need 3 days' notice.</p></div><a class="btn light" id="cwa" rel="noopener" target="_blank">Message on WhatsApp</a></section>
+</main>
+<footer><p>Home bakery in Ahmedabad. Orders are confirmed on WhatsApp.</p><p>Made by <a href="https://instagram.com/zyrac__" rel="noopener" target="_blank">@zyrac__</a></p></footer>
+<button class="dock" id="dock" hidden><span id="dcount"></span><span>View bag</span><b id="dtotal"></b></button>
+
+<dialog id="qv"><button class="x" data-close aria-label="Close">Close</button><div id="qvb"></div></dialog>
+<dialog id="co"><button class="x" data-close aria-label="Close">Close</button>
+ <h2>Your bag</h2><div id="lines"></div><p class="tot">Total <b id="ctotal"></b></p>
+ <h3>Pay by UPI</h3>
+ <div class="pay"><img id="qr" width="180" height="180" alt="UPI QR code"><div><p class="ref">Order reference <b id="ref"></b></p>
+ <p class="small">Pay the exact total, then send the screenshot on WhatsApp.</p>
+ <a class="btn" id="upi">Open UPI app</a> <button class="btn ghost" id="copy" type="button">Copy UPI ID</button></div></div>
+ <h3>Delivery details</h3>
+ <form id="f" novalidate>
+  <label>Your name<input id="fn" required maxlength="60" autocomplete="name"></label>
+  <label>Ahmedabad area and address<textarea id="fa" required maxlength="200" rows="2"></textarea></label>
+  <label>Preferred delivery date<input id="fd" type="date" required></label>
+  <label>Cake note (optional)<textarea id="fo" maxlength="160" rows="2" placeholder="Name on cake, flavour, eggless"></textarea></label>
+  <button class="btn wide" id="send" type="button">Send order on WhatsApp</button>
+ </form>
+</dialog>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>

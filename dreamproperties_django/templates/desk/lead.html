@@ -1,0 +1,40 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}{{ lead.name }}{% endblock %}
+{% block heading %}{{ lead.name }}{% endblock %}
+{% block actions %}<a class="btn" href="{% url 'desk:leads' %}">Back to leads</a>{% endblock %}
+{% block content %}
+<div class="page dgrid">
+  <div class="page" style="padding:0">
+    <section class="card">
+      <div class="li" style="border:0;padding:0"><span class="av" style="width:52px;height:52px;font-size:1rem">{{ lead.name|initials }}</span>
+        <div><b style="font-size:1.15rem">{{ lead.name }}</b><small>{{ lead.phone }}{% if lead.email %} · {{ lead.email }}{% endif %}</small></div>
+        <span class="r"><span class="badge st-{{ lead.status }}">{{ lead.get_status_display }}</span></span></div>
+      <div class="tools" style="margin-top:16px"><a class="btn pri" href="tel:+91{{ lead.phone }}">Call</a><a class="btn wa" href="{{ wa }}" target="_blank" rel="noopener">WhatsApp</a>{% if lead.email %}<a class="btn" href="mailto:{{ lead.email }}">Email</a>{% endif %}</div>
+      <dl class="facts">
+        <div><dt>Interested in</dt><dd>{{ lead.interest }}</dd></div>
+        <div><dt>Budget</dt><dd>{% if lead.budget %}{{ lead.budget }}{% else %}Not given{% endif %}</dd></div>
+        <div><dt>Source</dt><dd>{{ lead.get_source_display }}</dd></div>
+        <div><dt>Received</dt><dd>{{ lead.created_at|date:"j M Y, g:i a" }}</dd></div>
+        <div><dt>Property</dt><dd>{% if lead.property %}{{ lead.property.title }}{% else %}None linked{% endif %}</dd></div>
+        <div><dt>Follow-up</dt><dd>{% if lead.follow_up_on %}{{ lead.follow_up_on|date:"j M Y" }}{% else %}Not set{% endif %}</dd></div>
+      </dl>
+      {% if lead.message %}<p style="margin:16px 0 0;white-space:pre-line">{{ lead.message }}</p>{% endif %}
+    </section>
+    <section class="card"><header><h2>Stage</h2></header>
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="status"><div class="steps">{% for k, l in statuses %}<button name="status" value="{{ k }}" class="st-{{ k }} {% if lead.status == k %}on{% endif %}">{{ l }}</button>{% endfor %}</div></form>
+    </section>
+    <section class="card"><header><h2>Follow-up</h2></header>
+      <form method="post" class="tools">{% csrf_token %}<input type="hidden" name="action" value="followup">
+        <button class="btn sm" name="days" value="1">Tomorrow</button><button class="btn sm" name="days" value="3">In 3 days</button><button class="btn sm" name="days" value="7">Next week</button><button class="btn sm red" name="days" value="clear">Clear</button></form>
+      <form method="post" class="tools" style="margin-top:10px">{% csrf_token %}<input type="hidden" name="action" value="followup"><input type="date" name="date" aria-label="Pick a date" required><button class="btn sm pri" type="submit">Set date</button></form>
+    </section>
+    <section class="card"><header><h2>Property</h2></header>
+      <form method="post" class="tools">{% csrf_token %}<input type="hidden" name="action" value="property"><select name="property" aria-label="Property"><option value="">None</option>{% for p in props %}<option value="{{ p.pk }}" {% if lead.property_id == p.pk %}selected{% endif %}>{{ p.title }}</option>{% endfor %}</select><button class="btn sm pri" type="submit">Link</button></form>
+    </section>
+  </div>
+  <section class="card"><header><h2>Activity</h2><small>{{ notes|length }} entries</small></header>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="note"><div class="fld"><textarea name="text" rows="3" placeholder="Add a note: what was said, what happens next" aria-label="Note" required></textarea></div><button class="btn pri" type="submit">Add note</button></form>
+    <div class="tl">{% for n in notes %}<div class="n {% if n.is_system %}sys{% endif %}"><span class="d"></span><div><p>{{ n.text }}</p><small>{% if n.author %}{{ n.author.username }} · {% endif %}{{ n.created_at|date:"j M, g:i a" }}</small></div></div>{% empty %}<p class="empty">No activity yet.</p>{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

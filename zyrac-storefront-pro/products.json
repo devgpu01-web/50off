@@ -1,0 +1,74 @@
+[
+  {
+    "id": "p1",
+    "name": "Belgian Chocolate Truffle Cake (500g)",
+    "category": "Cakes",
+    "price": 650,
+    "inStock": true,
+    "description": "54% dark chocolate ganache layered over moist single-origin cocoa sponge.",
+    "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p2",
+    "name": "Fudge Walnut Brownie Box (6 pcs)",
+    "category": "Brownies",
+    "price": 480,
+    "inStock": true,
+    "description": "Crinkle-top dark chocolate brownies folded with slow-roasted Kashmiri walnuts.",
+    "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p3",
+    "name": "Lotus Biscoff Cheesecake Jar",
+    "category": "Jars",
+    "price": 240,
+    "inStock": true,
+    "description": "Whipped mascarpone mousse layered with caramelized biscuit crumble.",
+    "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p4",
+    "name": "Assorted Cupcake Box (4 pcs)",
+    "category": "Cakes",
+    "price": 320,
+    "inStock": false,
+    "description": "Madagascar vanilla bean, red velvet cream cheese, roasted hazelnut, and dark cocoa.",
+    "image": "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p5",
+    "name": "Classic Tiramisu Tub (250g)",
+    "category": "Jars",
+    "price": 380,
+    "inStock": true,
+    "description": "Espresso-soaked savoiardi biscuits layered with whipped mascarpone and Dutch cocoa.",
+    "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p6",
+    "name": "Sea Salt Dark Chocolate Cookies (4 pcs)",
+    "category": "Cookies",
+    "price": 290,
+    "inStock": true,
+    "description": "Soft-centered brown butter cookies loaded with dark chocolate chunks and flaky salt.",
+    "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p7",
+    "name": "Blueberry Baked Cheesecake (500g)",
+    "category": "Cakes",
+    "price": 790,
+    "inStock": true,
+    "description": "Velvety slow-baked cheesecake on a buttery biscuit crust with house blueberry compote.",
+    "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p8",
+    "name": "Festive Dessert Gift Hamper",
+    "category": "Hampers",
+    "price": 1150,
+    "inStock": true,
+    "description": "Includes 4 fudge brownies, 2 sea salt cookies, 1 Biscoff jar, and a custom gift note.",
+    "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+  }
+]

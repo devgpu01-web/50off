@@ -1,0 +1,61 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}Overview{% endblock %}
+{% block heading %}Overview{% endblock %}
+{% block actions %}<div class="seg" role="group" aria-label="Date range"><a href="?range=7" class="{% if days == 7 %}on{% endif %}">7 days</a><a href="?range=30" class="{% if days == 30 %}on{% endif %}">30 days</a><a href="?range=90" class="{% if days == 90 %}on{% endif %}">90 days</a></div>{% endblock %}
+{% block content %}
+<div class="page">
+  {% if waiting %}<a class="alert" href="{% url 'desk:leads' %}?status=new&view=table">{{ waiting }} new lead{{ waiting|pluralize }} waiting for a first reply. Quick replies win deals.</a>{% endif %}
+
+  <section class="kpis">
+    {% for k in kpis %}
+    <article class="card kpi">
+      <span class="lbl">{{ k.label }}</span>
+      <b class="num" data-n="{{ k.num }}" data-fmt="{{ k.fmt }}">{{ k.text }}</b>
+      <div class="sub">{% if k.delta is not None %}<span class="delta {{ k.tone }}">{% if k.delta >= 0 %}+{% else %}-{% endif %}{{ k.delta_abs }}%</span>{% endif %}<span>{{ k.sub }}</span></div>
+      {% if k.spark %}<div class="spark" data-spark="{{ k.spark }}"></div>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  <section class="g2">
+    <article class="card"><header><h2>Leads over time</h2><small>Last {{ days }} days</small></header><div class="chart" id="c-area"></div></article>
+    <article class="card"><header><h2>Pipeline</h2><small>{{ open_total }} open now</small></header><div id="c-funnel"></div></article>
+  </section>
+
+  <section class="g21">
+    <article class="card">
+      <header><h2>Most wanted properties</h2><small>{{ active_listings }} live listings</small></header>
+      {% if top_props %}
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Property</th><th>Interest</th><th class="r">Views</th><th class="r">Saved</th><th class="r">WhatsApp</th><th class="r">Leads</th><th></th></tr></thead>
+        <tbody>{% for p in top_props %}
+          <tr><td><b>{{ p.title }}</b><small>{{ p.locality.name }} · {{ p.price_text }}</small></td>
+          <td><div class="sb"><div class="bar"><i style="width:{{ p.pct }}%"></i></div><b>{{ p.score }}</b></div></td>
+          <td class="r">{{ p.views }}</td><td class="r">{{ p.saves }}</td><td class="r">{{ p.taps }}</td><td class="r">{{ p.lead_n }}</td>
+          <td class="r"><a class="btn sm" href="{% url 'desk:leads' %}?prop={{ p.pk }}&view=table">Leads</a></td></tr>
+        {% endfor %}</tbody>
+      </table></div>
+      <p class="note">Interest score = views ×1 + shortlists ×3 + WhatsApp taps ×5 + leads ×10.</p>
+      {% else %}<p class="empty">No visitor activity in this period yet. Views, shortlists and WhatsApp taps will show here as people browse your listings.</p>{% endif %}
+    </article>
+    <article class="card"><header><h2>Who is asking</h2><small>By interest</small></header><div id="c-interest"></div></article>
+  </section>
+
+  <section class="g3">
+    <article class="card"><header><h2>Leads by area</h2><small>From property pages</small></header><div id="c-place"></div></article>
+    <article class="card"><header><h2>Where leads come from</h2></header><div id="c-source"></div></article>
+    <article class="card"><header><h2>Follow up</h2><small>Due or overdue</small></header>
+      <div class="list">{% for l in followups %}
+        <a class="li" href="{% url 'desk:lead' l.pk %}"><span class="av">{{ l.name|initials }}</span><div><b>{{ l.name }}</b><small>{% if l.property %}{{ l.property.title }}{% else %}{{ l.interest }}{% endif %}</small></div><span class="r due late">{{ l.follow_up_on|date:"j M" }}</span></a>
+      {% empty %}<p class="empty">Nothing due. You are on top of it.</p>{% endfor %}</div>
+    </article>
+  </section>
+
+  <section class="card"><header><h2>Latest leads</h2><a class="btn sm" href="{% url 'desk:leads' %}">Open pipeline</a></header>
+    <div class="list">{% for l in recent %}
+      <a class="li" href="{% url 'desk:lead' l.pk %}"><span class="av">{{ l.name|initials }}</span><div><b>{{ l.name }}</b><small>{{ l.interest }}{% if l.property %} · {{ l.property.title }}{% endif %}</small></div><span class="r"><span class="badge st-{{ l.status }}">{{ l.get_status_display }}</span><br><small>{{ l.created_at|timesince }} ago</small></span></a>
+    {% empty %}<p class="empty">No leads yet. They appear here the moment someone fills a form.</p>{% endfor %}</div>
+  </section>
+</div>
+{{ chart|json_script:"dash-data" }}
+{% endblock %}

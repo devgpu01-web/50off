@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="atelier">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#1e1612" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Crumb & Co." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <title>Crumb &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-mesh" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <div id="brand-mark" class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1 id="brand-name">Loading...</h1>
+          <span id="brand-location" class="location-pill"></span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a id="header-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="header-ghost-btn">
+          <span>Concierge</span>
+        </a>
+        <button id="install-app-btn" type="button" class="header-install-pill hidden" aria-label="Install App">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Install</span>
+        </button>
+        <a href="links.html" class="header-link-pill" aria-label="All Brand Links">
+          <span>Links</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Asymmetric Editorial Bento Hero -->
+    <section class="hero-bento">
+      <div class="hero-editorial">
+        <div class="status-chip">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Accepting Fresh Orders</span>
+        </div>
+
+        <h2 id="hero-headline" class="hero-headline"></h2>
+        <p id="brand-tagline" class="hero-tagline"></p>
+
+        <div class="hero-cta-row">
+          <a href="#catalog" class="btn-hero-primary">
+            <span>Explore Collection</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+          <a id="hero-whatsapp-cta" href="#" target="_blank" rel="noopener noreferrer" class="btn-hero-secondary">
+            Custom Order
+          </a>
+        </div>
+      </div>
+
+      <!-- Right-Side Visual Bento Stack -->
+      <div class="hero-visual-stack">
+        <div id="hero-spotlight" class="spotlight-card"></div>
+
+        <div class="hero-mini-grid">
+          <div class="mini-stat-card">
+            <div class="mini-stat-top">
+              <strong id="stat-rating" class="tabular">4.9</strong>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <span id="stat-rating-sub" class="mini-stat-label">Verified Buyers</span>
+          </div>
+
+          <div class="mini-stat-card mini-stat-accent">
+            <strong id="stat-value" class="tabular">100%</strong>
+            <span id="stat-label" class="mini-stat-label">Freshly Crafted</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram-Style Story Category Highlights -->
+    <section id="catalog" class="story-strip-section" aria-label="Browse by category">
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow">Curated Menu</span>
+          <h3 class="section-title">Shop by Collection</h3>
+        </div>
+        <span id="catalog-count" class="catalog-count tabular"></span>
+      </div>
+
+      <div id="category-stories" class="story-rail" role="tablist"></div>
+
+      <div class="search-bar-wrap">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="search-input" placeholder="Search cakes, brownies, hampers..." autocomplete="off" maxlength="60" />
+          <button id="clear-search-btn" type="button" class="clear-btn hidden" aria-label="Clear search">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial 4:5 Product Grid -->
+    <section id="product-grid" class="product-grid" aria-live="polite"></section>
+
+    <!-- Customer Love / Reviews Section -->
+    <section id="reviews-section" class="reviews-section hidden" aria-label="Customer reviews">
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow">Client Love</span>
+          <h3 class="section-title">Words from our buyers</h3>
+        </div>
+      </div>
+      <div id="reviews-grid" class="reviews-grid"></div>
+    </section>
+
+    <!-- Boutique Concierge Banner -->
+    <section class="concierge-card">
+      <div class="concierge-copy">
+        <span class="concierge-eyebrow">Bespoke &amp; Bulk Orders</span>
+        <h3>Planning something custom for a celebration?</h3>
+        <p>Message our studio directly on WhatsApp for custom sizing, corporate gifting, or bespoke flavors.</p>
+      </div>
+      <a id="concierge-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-concierge">
+        <span>Message on WhatsApp</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </section>
+  </main>
+
+  <!-- Floating Glass Dock -->
+  <aside id="cart-bar" class="cart-bar hidden" aria-label="Shopping cart summary">
+    <div class="cart-bar-info">
+      <span id="cart-count">0 items</span>
+      <strong id="cart-total" class="tabular">₹0</strong>
+    </div>
+    <button id="open-checkout-btn" type="button" class="btn-dock">
+      <span>Review Order</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </aside>
+
+  <!-- Product Quick-View Lightbox -->
+  <div id="quickview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="modal-sheet quickview-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button id="close-quickview-btn" type="button" class="icon-btn qv-close-btn" aria-label="Close product details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="qv-img-wrap" class="qv-img-wrap"></div>
+      <div class="qv-body">
+        <span id="qv-category" class="card-category"></span>
+        <h2 id="qv-title" class="qv-title"></h2>
+        <p id="qv-desc" class="qv-desc"></p>
+        <div class="qv-footer">
+          <div>
+            <span class="qv-price-label">Price</span>
+            <strong id="qv-price" class="qv-price tabular"></strong>
+          </div>
+          <div id="qv-action"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Sheet Modal -->
+  <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Order Summary</h2>
+          <p class="modal-subtitle">
+            Order Ref: <strong id="order-ref-display" class="mono"></strong>
+          </p>
+        </div>
+        <button id="close-modal-btn" type="button" class="icon-btn" aria-label="Close checkout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-cart-items" class="modal-cart-items"></div>
+
+      <div class="modal-summary">
+        <span>Total Payable</span>
+        <strong id="modal-total" class="tabular">₹0</strong>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="customer-name">Full Name</label>
+          <input type="text" id="customer-name" placeholder="e.g. Ayesha Patel" maxlength="80" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="customer-address">Delivery Area / Address</label>
+          <input type="text" id="customer-address" placeholder="e.g. Navrangpura, Ahmedabad" maxlength="160" autocomplete="street-address" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="delivery-date">Preferred Date</label>
+            <input type="date" id="delivery-date" />
+          </div>
+          <div class="form-group">
+            <label for="order-notes">Custom Note</label>
+            <input type="text" id="order-notes" placeholder="e.g. Eggless, cake text" maxlength="140" />
+          </div>
+        </div>
+      </div>
+
+      <div class="upi-box">
+        <div class="upi-header">
+          <strong id="upi-title">Pay via UPI</strong>
+          <button id="copy-upi-btn" type="button" class="copy-upi-btn" title="Copy UPI ID">
+            <span id="upi-id-display" class="mono"></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="upi-content">
+          <img id="upi-qr-img" src="" alt="Dynamic UPI QR Code" class="upi-qr" width="100" height="100" />
+          <div class="upi-actions">
+            <p class="upi-hint">Scan QR or tap below to pay the exact total via GPay, PhonePe, or Paytm, then send your order on WhatsApp.</p>
+            <a id="upi-deep-link" href="#" class="btn-secondary">Tap to Pay Exact Amount</a>
+          </div>
+        </div>
+      </div>
+
+      <button id="whatsapp-order-btn" type="button" class="btn-whatsapp">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        Send Order on WhatsApp
+      </button>
+
+      <div class="privacy-note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Zero-tracking checkout: your details go directly to WhatsApp and are never saved on a server.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Safari Install Guide Sheet -->
+  <div id="ios-install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <h2 id="ios-modal-title">Install on iPhone</h2>
+          <p class="modal-subtitle">Add this store to your Home Screen for one-tap ordering.</p>
+        </div>
+        <button id="close-ios-modal-btn" type="button" class="icon-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ol class="ios-steps">
+        <li>Tap the <strong>Share</strong> icon in Safari's bottom toolbar.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong> in the top right corner to launch full-screen.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>

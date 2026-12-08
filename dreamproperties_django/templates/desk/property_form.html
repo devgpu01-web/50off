@@ -1,0 +1,33 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}{% if obj %}Edit property{% else %}Add property{% endif %}{% endblock %}
+{% block heading %}{% if obj %}Edit property{% else %}Add property{% endif %}{% endblock %}
+{% block actions %}<a class="btn" href="{% url 'desk:properties' %}">Cancel</a>{% endblock %}
+{% block content %}
+<div class="page">
+<form method="post" enctype="multipart/form-data" class="g21" id="pform">
+  {% csrf_token %}
+  <div class="page" style="padding:0">
+    {% if form.non_field_errors %}<div class="errs">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+    {% for title, fields in sections %}
+    <section class="card"><header><h2>{{ title }}</h2>{% if title == "Basics" %}<span id="price-hint" aria-live="polite"></span>{% endif %}</header>
+      <div class="cols">{% for field in fields %}{% include "desk/_field.html" %}{% endfor %}</div>
+    </section>
+    {% endfor %}
+  </div>
+  <aside class="page" style="padding:0">
+    <section class="card"><header><h2>Photos</h2><small>First photo is the cover</small></header>
+      {% if images %}<div class="thumbs">{% for im in images %}
+        <div class="thumb"><img src="{{ im.image.url }}" alt=""><label><input type="radio" name="cover" value="{{ im.pk }}" {% if forloop.first %}checked{% endif %}> Cover</label></div>
+      {% endfor %}</div>
+      <p class="note">Tick to remove:</p>
+      <div class="tools">{% for im in images %}<label class="note"><input type="checkbox" name="remove" value="{{ im.pk }}"> Photo {{ forloop.counter }}</label>{% endfor %}</div>{% endif %}
+      <label class="drop" id="dropzone" for="photos" style="display:block;margin-top:12px"><b>Drop photos here</b><br><small>or tap to choose. Up to 20 photos, 5 MB each.</small>
+        <input type="file" id="photos" name="photos" accept="image/*" multiple></label>
+      <div class="thumbs" id="previews"></div>
+    </section>
+    <section class="card"><button class="btn gold" type="submit" style="width:100%;min-height:46px">Save property</button></section>
+  </aside>
+</form>
+{% if obj %}<form method="post" action="{% url 'desk:property_delete' obj.pk %}" data-confirm="Delete this property and its photos? Leads are kept.">{% csrf_token %}<button class="btn red" type="submit">Delete this property</button></form>{% endif %}
+</div>
+{% endblock %}

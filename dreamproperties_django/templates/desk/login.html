@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign in · Dream Properties Desk</title>
+<link rel="stylesheet" href="{% static 'desk/desk.css' %}">
+</head>
+<body class="login">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d796"/><stop offset=".5" stop-color="#b8924a"/><stop offset="1" stop-color="#8f6a28"/></linearGradient>
+<symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#gold)" stroke-width="3"/><path d="M37 30V88M37 30H61C77 30 87 40 87 55C87 70 77 80 63 81" fill="none" stroke="url(#gold)" stroke-width="6"/><path d="M39 76L62 53L85 76" fill="none" stroke="url(#gold)" stroke-width="5"/></symbol></defs></svg>
+<main class="lcardx">
+  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg>
+  <h1>Dream Properties</h1>
+  <p>Broker desk. Authorised staff only.</p>
+  <form method="post" novalidate class="fld-wrap">
+    {% csrf_token %}
+    {% if form.errors %}<div class="errs" role="alert">{% for e in form.non_field_errors %}{{ e }}{% empty %}Please check your details and try again.{% endfor %}</div>{% endif %}
+    <div class="fld"><label for="id_username">Username</label>{{ form.username }}</div>
+    <div class="fld"><label for="id_password">Password</label>{{ form.password }}</div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn pri" type="submit">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

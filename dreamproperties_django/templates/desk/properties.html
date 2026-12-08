@@ -1,0 +1,31 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}Properties{% endblock %}
+{% block heading %}Properties <small>{{ rows|length }}</small>{% endblock %}
+{% block actions %}<a class="btn gold" href="{% url 'desk:property_new' %}">Add property</a>{% endblock %}
+{% block content %}
+<div class="page">
+  <form class="card tools" method="get">
+    <input type="search" name="q" value="{{ f.q }}" placeholder="Search title or area" aria-label="Search properties">
+    <select name="show" data-autosubmit aria-label="Visibility"><option value="">All</option><option value="live" {% if f.show == 'live' %}selected{% endif %}>Live</option><option value="hidden" {% if f.show == 'hidden' %}selected{% endif %}>Hidden</option></select>
+    <select name="type" data-autosubmit aria-label="Type"><option value="">Any type</option>{% for t in types %}<option value="{{ t }}" {% if f.type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+    <select name="sort" data-autosubmit aria-label="Sort"><option value="new" {% if sort == 'new' %}selected{% endif %}>Newest</option><option value="interest" {% if sort == 'interest' %}selected{% endif %}>Most wanted</option><option value="views" {% if sort == 'views' %}selected{% endif %}>Most viewed</option><option value="leads" {% if sort == 'leads' %}selected{% endif %}>Most leads</option><option value="price" {% if sort == 'price' %}selected{% endif %}>Price</option></select>
+    <button class="btn pri" type="submit">Search</button>
+  </form>
+  <section class="card"><div class="plist">
+    {% for p in rows %}
+    <article class="prow {% if not p.is_published %}off{% endif %}">
+      <div class="pth">{% if p.cover %}<img src="{{ p.cover }}" alt="" loading="lazy">{% else %}No photo{% endif %}</div>
+      <div><b>{{ p.title }}</b><small>{{ p.locality.name }} · {{ p.property_type }}{% if p.bedrooms %} · {{ p.bedrooms }} BHK{% endif %} · {{ p.area_sqft }} sq.ft</small>
+        <div class="mt"><b class="pr">{{ p.price|inr:p.listing_type }}</b><span class="badge">{{ p.get_status_display }}</span>{% if p.is_verified %}<span class="badge st-won">Verified</span>{% endif %}</div></div>
+      <div class="pm" title="Last 30 days"><span><strong>{{ p.views }}</strong><small>Views</small></span><span><strong>{{ p.saves }}</strong><small>Saved</small></span><span><strong>{{ p.taps }}</strong><small>WhatsApp</small></span><span><strong>{{ p.lead_n }}</strong><small>Leads</small></span></div>
+      <div class="st2"><small>Interest</small> <b>{{ p.score }}</b></div>
+      <div class="acts">
+        <span class="lab"><button class="sw" data-toggle="{% url 'desk:property_toggle' p.pk 'is_published' %}" data-field="is_published" aria-pressed="{{ p.is_published|yesno:'true,false' }}" aria-label="Show on website"></button>Live</span>
+        <span class="lab"><button class="sw star" data-toggle="{% url 'desk:property_toggle' p.pk 'is_featured' %}" data-field="is_featured" aria-pressed="{{ p.is_featured|yesno:'true,false' }}" aria-label="Feature on home page"></button>Featured</span>
+        <a class="btn sm" href="{% url 'desk:property_edit' p.pk %}">Edit</a>
+      </div>
+    </article>
+    {% empty %}<p class="empty">No properties yet. Add your first one.</p>{% endfor %}
+  </div><p class="note">Views, saves and WhatsApp taps are for the last 30 days.</p></section>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}Leads{% endblock %}
+{% block heading %}Leads <small>{{ total }}</small>{% endblock %}
+{% block actions %}<div class="seg" role="group" aria-label="View"><a href="?{{ keep }}&view=board" class="{% if view == 'board' %}on{% endif %}">Board</a><a href="?{{ keep }}&view=table" class="{% if view == 'table' %}on{% endif %}">Table</a></div>{% endblock %}
+{% block content %}
+<div class="page">
+  <form class="card tools" method="get">
+    <input type="search" name="q" value="{{ f.q }}" placeholder="Search name, phone or property" aria-label="Search leads">
+    <select name="status" data-autosubmit aria-label="Status"><option value="">All statuses</option>{% for k, l in statuses %}<option value="{{ k }}" {% if f.status == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <select name="interest" data-autosubmit aria-label="Interest"><option value="">Any interest</option>{% for k, l in interests %}<option value="{{ k }}" {% if f.interest == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <select name="source" data-autosubmit aria-label="Source"><option value="">Any source</option>{% for k, l in sources %}<option value="{{ k }}" {% if f.source == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <select name="prop" data-autosubmit aria-label="Property"><option value="">Any property</option>{% for p in props %}<option value="{{ p.pk }}" {% if f.prop == p.pk|stringformat:"s" %}selected{% endif %}>{{ p.title }}</option>{% endfor %}</select>
+    <label class="note"><input type="checkbox" name="due" value="1" data-autosubmit {% if f.due %}checked{% endif %}> Follow-ups due</label>
+    <input type="hidden" name="view" value="{{ view }}">
+    <button class="btn pri" type="submit">Search</button>
+    {% if f.q or f.status or f.interest or f.source or f.prop or f.due %}<a class="btn" href="?view={{ view }}">Clear</a>{% endif %}
+  </form>
+
+  {% if view == 'board' %}
+  <div class="board">{% for c in cols %}
+    <section class="col st-{{ c.key }}" data-status="{{ c.key }}" aria-label="{{ c.label }}">
+      <h3><i></i>{{ c.label }}<span class="n">{{ c.rows|length }}</span></h3>
+      <div class="items">{% for l in c.rows %}
+        <article class="lcard" draggable="true" data-url="{% url 'desk:lead_status' l.pk %}">
+          <a class="lc-top" href="{% url 'desk:lead' l.pk %}"><span class="av">{{ l.name|initials }}</span><div><b>{{ l.name }}</b><small>{{ l.phone }}</small></div></a>
+          <div class="lc-meta"><span class="chip">{{ l.interest }}</span>{% if l.property %}<span class="pl">{{ l.property.title }}</span>{% endif %}</div>
+          <div class="lc-foot"><small>{{ l.created_at|timesince }} ago</small>{% if l.follow_up_on %}<small class="due {% if l.follow_up_on <= today %}late{% endif %}">Follow up {{ l.follow_up_on|date:"j M" }}</small>{% endif %}
+            <select class="mv" aria-label="Move lead">{% for k, s in statuses %}<option value="{{ k }}" {% if k == l.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+        </article>{% endfor %}</div>
+    </section>{% endfor %}
+  </div>
+  <p class="note">Drag a card to another column, or use the small menu on a card. Changes save instantly.</p>
+  {% else %}
+  <div class="card"><div class="scroll"><table class="tbl">
+    <thead><tr><th>Lead</th><th>Interest</th><th>Property</th><th>Status</th><th>Source</th><th>Follow-up</th><th class="r">Received</th></tr></thead>
+    <tbody>{% for l in page %}
+      <tr><td><a href="{% url 'desk:lead' l.pk %}"><b>{{ l.name }}</b></a><small>{{ l.phone }}</small></td><td><span class="chip">{{ l.interest }}</span></td>
+      <td>{% if l.property %}{{ l.property.title }}{% else %}<small>None</small>{% endif %}</td>
+      <td><span class="badge st-{{ l.status }}">{{ l.get_status_display }}</span></td><td>{{ l.get_source_display }}</td>
+      <td>{% if l.follow_up_on %}<span class="due {% if l.follow_up_on <= today %}late{% endif %}">{{ l.follow_up_on|date:"j M" }}</span>{% else %}<small>None</small>{% endif %}</td>
+      <td class="r"><small>{{ l.created_at|timesince }} ago</small></td></tr>
+    {% empty %}<tr><td colspan="7"><p class="empty">No leads match these filters.</p></td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% if page.has_other_pages %}<div class="tools" style="justify-content:center;margin-top:14px">
+    {% if page.has_previous %}<a class="btn sm" href="?{{ keep }}&view=table&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    <small>Page {{ page.number }} of {{ page.paginator.num_pages }}</small>
+    {% if page.has_next %}<a class="btn sm" href="?{{ keep }}&view=table&page={{ page.next_page_number }}">Next</a>{% endif %}</div>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

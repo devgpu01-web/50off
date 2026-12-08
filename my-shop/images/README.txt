@@ -1,0 +1,1 @@
+Put product photos here (about 1000 px wide, under 200 KB). Use them in products.json as images/name.jpg

@@ -1,0 +1,10 @@
+{"products":[
+{"id":"saffron-cake","name":"Saffron Pistachio Cake","category":"Cakes","price":1450,"description":"Soft saffron sponge, pistachio cream, finished with rose petals. Serves 6 to 8.","image":"","inStock":true,"featured":true},
+{"id":"dark-ganache","name":"Dark Ganache Tart","category":"Cakes","price":1250,"description":"70% cocoa ganache in a salted butter shell. Serves 6.","image":"","inStock":true},
+{"id":"lemon-olive","name":"Lemon Olive Oil Cake","category":"Cakes","price":980,"description":"Bright, tender and moist, with a thin lemon glaze.","image":"","inStock":false},
+{"id":"brown-butter-cookies","name":"Brown Butter Cookies","category":"Cookies","price":520,"description":"Box of 8, crisp edges and a soft centre, sea salt on top.","image":"","inStock":true},
+{"id":"oat-fig-cookies","name":"Oat and Fig Cookies","category":"Cookies","price":480,"description":"Box of 8, chewy oats with jammy fig.","image":"","inStock":true},
+{"id":"sourdough-loaf","name":"Country Sourdough","category":"Breads","price":320,"description":"48-hour ferment, blistered crust, open crumb.","image":"","inStock":true},
+{"id":"cardamom-buns","name":"Cardamom Buns","category":"Breads","price":420,"description":"Box of 4, laminated and glazed with orange sugar.","image":"","inStock":true},
+{"id":"tea-cake","name":"Masala Tea Cake","category":"Breads","price":380,"description":"A spiced loaf cake made for the afternoon chai.","image":"","inStock":true}
+]}

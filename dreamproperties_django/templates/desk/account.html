@@ -1,0 +1,13 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}Account{% endblock %}
+{% block heading %}Account{% endblock %}
+{% block content %}
+<div class="page"><section class="card" style="max-width:520px">
+  <header><h2>Change password</h2></header>
+  <p class="note">Use a long password you do not use anywhere else.</p>
+  <form method="post">{% csrf_token %}
+    {% for field in form %}{% include "desk/_field.html" %}{% endfor %}
+    <button class="btn pri" type="submit">Update password</button>
+  </form>
+</section></div>
+{% endblock %}

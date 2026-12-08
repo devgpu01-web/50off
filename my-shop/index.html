@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Boutique Storefront</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head><body>
+<header class="top"><a class="brand" id="brand" href="index.html"></a><a class="toplink" href="links.html">Links</a></header>
+<main>
+<section class="hero">
+  <div class="hero-l">
+    <span class="chip"><i class="pulse"></i><span id="chip"></span></span>
+    <h1 id="headline"></h1><p class="tag" id="tagline"></p>
+    <div class="cta"><a class="btn primary" href="#shop" id="ctaP"></a><a class="btn ghost" id="ctaS" href="#concierge"></a></div>
+  </div>
+  <div class="bento">
+    <article class="spot" id="spot"></article>
+    <div class="stat"><strong class="num" id="stRate"></strong><span class="stars" aria-hidden="true">★★★★★</span><span id="stRateN"></span></div>
+    <div class="stat"><strong class="num" id="stCraft"></strong><span id="stCraftN"></span></div>
+  </div>
+</section>
+<section class="shop" id="shop">
+  <div class="shopbar"><div class="stories" id="stories" role="tablist" aria-label="Categories"></div>
+  <div class="bar"><input id="q" type="search" placeholder="Search the collection" autocomplete="off" aria-label="Search products"><span class="count num" id="count"></span></div></div>
+  <div class="grid" id="grid"><p class="muted">Loading the collection…</p></div>
+</section>
+<section class="howto"><h2>How ordering works</h2><ol class="steps" id="steps"></ol></section>
+<section class="reviews"><h2>Kind words from verified buyers</h2><div class="rev-strip" id="reviews"></div></section>
+<section class="concierge" id="concierge"><div><h2 id="cTitle"></h2><p id="cText"></p></div><a class="btn light" id="cCta" href="#" target="_blank" rel="noopener noreferrer"></a></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<button class="dock" id="dock" data-action="cart" hidden><span class="dcount num" id="dCount"></span><span class="dtotal num" id="dTotal"></span><span>View order</span></button>
+
+<div class="sheet" id="qv" data-action="close" hidden><div class="card-sheet" role="dialog" aria-modal="true" aria-label="Product details"><button class="x" data-action="close" aria-label="Close">×</button><div id="qvBody"></div></div></div>
+
+<div class="sheet" id="co" data-action="close" hidden><div class="card-sheet" role="dialog" aria-modal="true" aria-label="Checkout"><button class="x" data-action="close" aria-label="Close">×</button>
+  <h2>Your order <span class="num" id="coRef"></span></h2>
+  <div id="coItems"></div>
+  <p class="cototal">Total <strong class="num" id="coTotal"></strong></p>
+  <div class="fields">
+    <label>Name<input id="fName" maxlength="60" autocomplete="off"></label>
+    <label>Delivery area<input id="fArea" maxlength="80" autocomplete="off"></label>
+    <label>Delivery date<input id="fDate" type="date"></label>
+    <label>Custom note<textarea id="fNote" maxlength="240" rows="2" placeholder="Message on cake, allergies, timing"></textarea></label>
+  </div>
+  <div class="pay"><div class="qr" id="qr"></div><div><p class="muted">Scan with any UPI app, or copy the ID. The order reference is already in the payment note.</p><p class="upi num" id="upiId"></p><button class="btn ghost sm" id="copy" data-action="copy">Copy UPI ID</button></div></div>
+  <p class="err" id="coErr" role="alert"></p>
+  <button class="btn primary wide" data-action="send">Send order on WhatsApp</button>
+  <p class="muted small">Your name, area and note go only into the WhatsApp message. Nothing is stored by this site.</p>
+</div></div>
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body></html>

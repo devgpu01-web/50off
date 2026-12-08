@@ -1,0 +1,10 @@
+[
+{"id":"c1","name":"Belgian Truffle Cake","category":"Cakes","price":1450,"inStock":true,"description":"Three layers of dark chocolate sponge, whipped ganache and a glossy truffle top. Serves 8 to 10 (1 kg).","image":""},
+{"id":"c2","name":"Biscoff Caramel Cake","category":"Cakes","price":1650,"inStock":true,"description":"Brown-butter sponge, Biscoff cream and salted caramel drip. 1 kg.","image":""},
+{"id":"c3","name":"Fresh Fruit Gateau","category":"Cakes","price":1350,"inStock":false,"description":"Vanilla sponge with light cream and seasonal fruit. 1 kg.","image":""},
+{"id":"b1","name":"Fudgy Walnut Brownies","category":"Brownies","price":480,"inStock":true,"description":"Box of 6 dense, crackly-topped brownies with toasted walnuts.","image":""},
+{"id":"b2","name":"Hazelnut Blondies","category":"Brownies","price":520,"inStock":true,"description":"Box of 6 brown sugar blondies with praline hazelnuts.","image":""},
+{"id":"k1","name":"Chocolate Chunk Cookies","category":"Cookies","price":420,"inStock":true,"description":"Box of 8, crisp edges and soft centres, baked to order.","image":""},
+{"id":"h1","name":"Dessert Jar Trio","category":"Jars","price":360,"inStock":true,"description":"Tiramisu, chocolate mousse and biscoff in 150 ml jars.","image":""},
+{"id":"g1","name":"Celebration Gift Box","category":"Gifting","price":1200,"inStock":true,"description":"Brownies, cookies and two dessert jars in a ribboned box.","image":""}
+]

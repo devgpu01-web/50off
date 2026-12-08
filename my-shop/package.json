@@ -1,0 +1,13 @@
+{
+  "name": "boutique-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "vendor": "node build.cjs vendor",
+    "build": "node build.cjs"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.0",
+    "qrcode-generator": "^1.4.4"
+  }
+}

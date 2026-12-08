@@ -1,0 +1,35 @@
+{% load static dp %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="csrf" content="{{ csrf_token }}">
+<meta name="theme-color" content="#1c2340">
+<title>{% block title %}Overview{% endblock %} · Dream Properties Desk</title>
+<link rel="stylesheet" href="{% static 'desk/desk.css' %}">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d796"/><stop offset=".5" stop-color="#b8924a"/><stop offset="1" stop-color="#8f6a28"/></linearGradient>
+<symbol id="mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#gold)" stroke-width="3"/><path d="M37 30V88M37 30H61C77 30 87 40 87 55C87 70 77 80 63 81" fill="none" stroke="url(#gold)" stroke-width="6"/><path d="M39 76L62 53L85 76" fill="none" stroke="url(#gold)" stroke-width="5"/></symbol>
+</defs></svg>
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 120 120"><use href="#mark"/></svg><div><b>DREAM</b><small>Broker desk</small></div></div>
+  <nav class="nav" aria-label="Main">
+    <a href="{% url 'desk:dashboard' %}" class="{% if active == 'dash' %}on{% endif %}"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 8h6V4h-6z"/></svg>Overview</a>
+    <a href="{% url 'desk:leads' %}" class="{% if active == 'leads' %}on{% endif %}"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.5 2.6 3.5 5.5"/></svg>Leads{% if new_leads %}<span class="cnt">{{ new_leads }}</span>{% endif %}</a>
+    <a href="{% url 'desk:properties' %}" class="{% if active == 'props' %}on{% endif %}"><svg viewBox="0 0 24 24"><path d="M5 21V5l8-2v18M13 9h6v12M3 21h18M8 8h2M8 12h2M8 16h2"/></svg>Properties</a>
+    <a href="{% url 'desk:password' %}" class="{% if active == 'account' %}on{% endif %}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>Account</a>
+  </nav>
+  <div class="me"><span class="av">{{ user.username|initials }}</span><div><b>{{ user.username }}</b><small>{% if user.is_superuser %}Owner{% else %}Staff{% endif %}</small></div>
+    <form method="post" action="{% url 'desk:logout' %}">{% csrf_token %}<button class="btn sm" type="submit" aria-label="Sign out">Sign out</button></form></div>
+</aside>
+<main class="main">
+  <header class="top"><h1>{% block heading %}{% endblock %}</h1><div class="top-r">{% block actions %}{% endblock %}</div></header>
+  {% if messages %}<div class="msgs">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{% static 'desk/desk.js' %}" defer></script>
+</body>
+</html>

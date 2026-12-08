@@ -1,0 +1,10 @@
+{% if field.name == "is_published" or field.name == "is_featured" or field.name == "is_verified" %}
+<label class="tgl wide">{{ field }}<span class="track"></span><span class="tx"><b>{{ field.label }}</b><small>{{ field.help_text }}</small></span></label>
+{% else %}
+<div class="fld{% if field.errors %} err{% endif %}{% if field.name == 'title' or field.name == 'description' or field.name == 'amenities' or field.name == 'address_line' %} wide{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+  {% for e in field.errors %}<em>{{ e }}</em>{% endfor %}
+</div>
+{% endif %}
