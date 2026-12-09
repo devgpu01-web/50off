@@ -3,6 +3,7 @@
 
   const MAX_ITEMS = 60;
   const CART_KEY = "bake_incare_cart_v1";
+  const CACHE_KEY = "bake_incare_menu_cache_v1";
 
   let products = [];
   let cart = loadCart();
@@ -16,53 +17,107 @@
 
   async function init() {
     applyBrand();
-    document.getElementById("delivery-date").min = new Date().toISOString().split("T")[0];
-    products = await loadCatalog();
+    const dateInput = document.getElementById("delivery-date");
+    if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
+    bindEvents();
+
+    // 1. Show cached menu immediately (0ms) or skeletons on first visit
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      if (Array.isArray(cached) && cached.length) {
+        products = cached;
+        renderAll();
+      } else {
+        renderSkeletons();
+      }
+    } catch {
+      renderSkeletons();
+    }
+
+    // 2. Fetch fresh menu in the background and update silently
+    const fresh = await loadCatalog();
+    if (fresh.length) {
+      products = fresh;
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(fresh));
+      } catch {
+        // Ignore storage quota errors
+      }
+      renderAll();
+    } else if (!products.length) {
+      renderAll();
+    }
+  }
+
+  function renderAll() {
     cleanCart();
-    renderHeroArch();
+    renderHeroFeature();
     renderCategories();
     renderProducts();
     renderCartBar();
-    bindEvents();
+  }
+
+  function renderSkeletons() {
+    const grid = document.getElementById("product-grid");
+    if (!grid) return;
+    grid.replaceChildren();
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 4; i++) {
+      const card = document.createElement("div");
+      card.className = "skeleton-card";
+      const img = document.createElement("div");
+      img.className = "skeleton-box skeleton-img";
+      const l1 = document.createElement("div");
+      l1.className = "skeleton-box skeleton-line";
+      const l2 = document.createElement("div");
+      l2.className = "skeleton-box skeleton-line short";
+      card.append(img, l1, l2);
+      frag.appendChild(card);
+    }
+    grid.appendChild(frag);
+  }
+
+  function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function setHref(id, href) {
+    const el = document.getElementById(id);
+    if (el) el.href = href;
   }
 
   function applyBrand() {
-    const title = CONFIG.displayTitle || CONFIG.brandName;
+    const title = CONFIG.displayTitle || CONFIG.brandName || "Bake Incare";
     document.title = `${title} — ${CONFIG.locationBadge || "Ahmedabad"}`;
-    document.getElementById("brand-name").textContent = title;
-    document.getElementById("brand-location").textContent = CONFIG.locationBadge || "";
-    document.getElementById("hero-orders-badge").textContent = CONFIG.statsBadge || "500+ Orders";
-    document.getElementById("hero-delivery-badge").textContent = CONFIG.deliveryNote || "All Ahmedabad";
-    document.getElementById("brand-tagline").textContent = CONFIG.tagline || "";
-    document.getElementById("upi-id-text").textContent = CONFIG.upiId;
 
-    const phone = CONFIG.whatsappNumber.replace(/\D/g, "");
-    const customMsg = `https://wa.me/${phone}?text=${encodeURIComponent(`Hi ${title} (${CONFIG.ownerName}), I would like to inquire about a custom cake in Ahmedabad.`)}`;
-    document.getElementById("header-wa-link").href = customMsg;
-    document.getElementById("hero-wa-link").href = customMsg;
-    document.getElementById("footer-wa-btn").href = customMsg;
+    setText("brand-name", title);
+    setText("brand-location", CONFIG.locationBadge || "");
+    setText("hero-orders-badge", CONFIG.statsBadge || "500+ Orders Completed");
+    setText("hero-delivery-badge", CONFIG.deliveryNote || "All Over Ahmedabad");
+    setText("brand-tagline", CONFIG.tagline || "");
+    setText("upi-id-text", CONFIG.upiId || "");
+
+    const phone = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+    const customMsg = `https://wa.me/${phone}?text=${encodeURIComponent(
+      `Hi ${title} (${CONFIG.ownerName || "Bushra Patel"}), I would like to inquire about a custom cake in Ahmedabad.`
+    )}`;
+    setHref("header-wa-link", customMsg);
+    setHref("hero-wa-link", customMsg);
+    setHref("footer-wa-btn", customMsg);
 
     if (CONFIG.showAgencyCredit) {
       const footer = document.getElementById("site-footer");
-      footer.textContent = "Crafted by ";
-      const a = document.createElement("a");
-      a.href = "https://instagram.com/zyrac__";
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = "@zyrac__";
-      footer.appendChild(a);
+      if (footer) {
+        footer.textContent = "Crafted by ";
+        const a = document.createElement("a");
+        a.href = "https://instagram.com/zyrac__";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "@zyrac__";
+        footer.appendChild(a);
+      }
     }
-  }
-
-  function extractDriveId(urlObj) {
-    if (urlObj.hostname === "drive.google.com") {
-      const fileMatch = urlObj.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (fileMatch && fileMatch[1]) return fileMatch[1];
-
-      const openId = urlObj.searchParams.get("id");
-      if (openId && /^[a-zA-Z0-9_-]+$/.test(openId)) return openId;
-    }
-    return "";
   }
 
   function sanitizeHttpsUrl(raw) {
@@ -70,15 +125,9 @@
     const trimmed = raw.trim();
     if (!trimmed) return "";
     if (trimmed.startsWith("./") || trimmed.startsWith("assets/")) return trimmed;
-
     try {
       const u = new URL(trimmed);
-      if (u.protocol !== "https:") return "";
-      const driveId = extractDriveId(u);
-      if (driveId) {
-        return `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w1000`;
-      }
-      return u.href;
+      return u.protocol === "https:" ? u.href : "";
     } catch {
       return "";
     }
@@ -88,15 +137,43 @@
     return String(val ?? "").trim().replace(/^[=+\-@]+/, "").slice(0, maxLen);
   }
 
+  function isVideoUrl(url) {
+    return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url);
+  }
+
+  function normalizeMedia(rawMedia, fallbackImage) {
+    const list = [];
+    if (Array.isArray(rawMedia)) {
+      rawMedia.forEach((m) => {
+        const rawUrl = typeof m === "string" ? m : m && m.url;
+        const url = sanitizeHttpsUrl(rawUrl);
+        if (!url) return;
+        const type =
+          (typeof m === "object" && m.type === "video") || isVideoUrl(url)
+            ? "video"
+            : "image";
+        list.push({ url, type });
+      });
+    }
+    const cover = sanitizeHttpsUrl(fallbackImage);
+    if (!list.length && cover) {
+      list.push({ url: cover, type: isVideoUrl(cover) ? "video" : "image" });
+    }
+    return list;
+  }
+
   function normalizeItem(raw, idx) {
     const price = Number(raw.price);
-    const id = safeText(raw.id || `item_${idx}`, 32).replace(/[^a-zA-Z0-9_-]/g, "");
+    const id = safeText(raw.id || `item_${idx}`, 64).replace(/[^a-zA-Z0-9_-]/g, "");
     const name = safeText(raw.name, 90);
     if (!id || !name || !Number.isFinite(price) || price < 0) return null;
 
-    const inStock = typeof raw.inStock === "boolean"
-      ? raw.inStock
-      : String(raw.inStock).trim().toLowerCase() === "true";
+    const inStock =
+      typeof raw.inStock === "boolean"
+        ? raw.inStock
+        : String(raw.inStock).trim().toLowerCase() === "true";
+
+    const media = normalizeMedia(raw.media, raw.image);
 
     return {
       id,
@@ -105,28 +182,54 @@
       price: Math.round(price * 100) / 100,
       inStock,
       description: safeText(raw.description || "", 240),
-      image: sanitizeHttpsUrl(raw.image)
+      image: media[0] ? media[0].url : "",
+      media
     };
   }
 
   async function loadCatalog() {
-    const sheetUrl = sanitizeHttpsUrl(CONFIG.googleSheetCsvUrl);
-    if (sheetUrl.startsWith("https://docs.google.com/spreadsheets/")) {
+    if (
+      typeof CONFIG.supabaseUrl === "string" &&
+      CONFIG.supabaseUrl.startsWith("https://") &&
+      !CONFIG.supabaseUrl.includes("YOUR_PROJECT_ID")
+    ) {
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 7000);
-        const res = await fetch(sheetUrl, {
-          signal: controller.signal,
-          credentials: "omit",
-          referrerPolicy: "no-referrer"
+        const url =
+          `${CONFIG.supabaseUrl}/rest/v1/products` +
+          `?select=id,name,category,price,in_stock,description,image_url,media_urls` +
+          `&order=created_at.desc&limit=${MAX_ITEMS}`;
+
+        const res = await fetch(url, {
+          headers: {
+            apikey: CONFIG.supabaseAnonKey,
+            Authorization: `Bearer ${CONFIG.supabaseAnonKey}`
+          }
         });
-        clearTimeout(timer);
-        if (!res.ok) throw new Error("Sheet fetch failed");
-        const csv = await res.text();
-        const rows = parseCSV(csv).slice(0, MAX_ITEMS).map(normalizeItem).filter(Boolean);
-        if (rows.length > 0) return rows;
+
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            return data
+              .map((row, idx) =>
+                normalizeItem(
+                  {
+                    id: row.id,
+                    name: row.name,
+                    category: row.category,
+                    price: row.price,
+                    inStock: row.in_stock,
+                    description: row.description,
+                    image: row.image_url,
+                    media: row.media_urls
+                  },
+                  idx
+                )
+              )
+              .filter(Boolean);
+          }
+        }
       } catch {
-        // Fallback cleanly to products.json
+        // Fall back to local products.json if offline
       }
     }
 
@@ -141,108 +244,187 @@
     }
   }
 
-  function parseCSV(text) {
-    const rows = [];
-    let row = [];
-    let cell = "";
-    let quoted = false;
-
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      const next = text[i + 1];
-      if (quoted) {
-        if (ch === '"' && next === '"') {
-          cell += '"';
-          i++;
-        } else if (ch === '"') {
-          quoted = false;
-        } else {
-          cell += ch;
-        }
-      } else if (ch === '"') {
-        quoted = true;
-      } else if (ch === ",") {
-        row.push(cell.trim());
-        cell = "";
-      } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
-        if (ch === "\r") i++;
-        row.push(cell.trim());
-        if (row.some((v) => v !== "")) rows.push(row);
-        row = [];
-        cell = "";
-      } else {
-        cell += ch;
-      }
+  function createMediaNode(item, altText, autoplayVideo = false) {
+    if (item.type === "video") {
+      const vid = document.createElement("video");
+      vid.src = item.url;
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.preload = "metadata";
+      if (autoplayVideo) vid.autoplay = true;
+      return vid;
     }
-    if (cell.length || row.length) {
-      row.push(cell.trim());
-      rows.push(row);
-    }
-    if (rows.length < 2) return [];
-    const headers = rows[0].map((h) => h.trim());
-    return rows.slice(1).map((cols) => {
-      const obj = {};
-      headers.forEach((h, i) => { obj[h] = cols[i] ?? ""; });
-      return obj;
-    });
+    const img = document.createElement("img");
+    img.src = item.url;
+    img.alt = altText;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", () => img.remove());
+    return img;
   }
 
-  function renderHeroArch() {
-    const arch = document.getElementById("hero-arch");
-    arch.replaceChildren();
-    const featured = products.find((p) => p.inStock && p.image) || products[0];
-    if (!featured) return;
-
-    arch.dataset.quickview = featured.id;
-
-    if (featured.image) {
-      const img = document.createElement("img");
-      img.src = featured.image;
-      img.alt = featured.name;
-      img.referrerPolicy = "no-referrer";
-      img.addEventListener("error", () => img.remove());
-      arch.appendChild(img);
+  function appendPhoto(p, wrap) {
+    const media = p.media && p.media.length ? p.media : [];
+    if (!media.length) {
+      const fb = document.createElement("span");
+      fb.className = "img-fallback";
+      fb.textContent = p.name.charAt(0).toUpperCase();
+      wrap.appendChild(fb);
+      return;
     }
 
-    const scrim = document.createElement("div");
-    scrim.className = "arch-scrim";
+    const slides = [];
+    const dots = [];
+    let counter = null;
+    let current = 0;
+    let timer = null;
 
-    const ribbon = document.createElement("span");
-    ribbon.className = "arch-ribbon";
-    ribbon.textContent = "Baker's Signature";
+    media.forEach((m, i) => {
+      const slide = document.createElement("div");
+      slide.className = `media-slide${i === 0 ? " active" : ""}`;
+      slide.appendChild(createMediaNode(m, p.name, false));
+      wrap.appendChild(slide);
+      slides.push(slide);
+    });
 
-    const caption = document.createElement("div");
-    caption.className = "arch-caption";
+    if (media.some((m) => m.type === "video")) {
+      const vPill = document.createElement("span");
+      vPill.className = "video-pill";
+      vPill.textContent = "Video";
+      wrap.appendChild(vPill);
+    }
+
+    if (media.length > 1) {
+      counter = document.createElement("span");
+      counter.className = "media-counter";
+      counter.textContent = `1 / ${media.length}`;
+      wrap.appendChild(counter);
+
+      const dotBar = document.createElement("div");
+      dotBar.className = "media-dots";
+      media.forEach((_, i) => {
+        const d = document.createElement("span");
+        d.className = `media-dot${i === 0 ? " active" : ""}`;
+        dotBar.appendChild(d);
+        dots.push(d);
+      });
+      wrap.appendChild(dotBar);
+    }
+
+    const showSlide = (idx) => {
+      slides.forEach((s, i) => {
+        const active = i === idx;
+        s.classList.toggle("active", active);
+        const vid = s.querySelector("video");
+        if (vid) {
+          if (active) vid.play().catch(() => {});
+          else {
+            vid.pause();
+            vid.currentTime = 0;
+          }
+        }
+      });
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      if (counter) counter.textContent = `${idx + 1} / ${media.length}`;
+      current = idx;
+    };
+
+    wrap.addEventListener("mouseenter", () => {
+      const firstVid = slides[current]?.querySelector("video");
+      if (firstVid) firstVid.play().catch(() => {});
+      if (media.length <= 1) return;
+      clearInterval(timer);
+      timer = setInterval(() => showSlide((current + 1) % media.length), 1400);
+    });
+
+    wrap.addEventListener("mouseleave", () => {
+      clearInterval(timer);
+      showSlide(0);
+    });
+  }
+  function getTodaysBestProduct() {
+    const inStock = products.filter((p) => p.inStock && p.media.length);
+    const pool = inStock.length ? inStock : products.filter((p) => p.inStock);
+    if (!pool.length) return products[0] || null;
+
+    const now = new Date();
+    const dayIndex = Math.floor(
+      Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000
+    );
+    return pool[dayIndex % pool.length];
+  }
+
+  function renderHeroFeature() {
+    const dateLabel = new Date()
+      .toLocaleDateString("en-IN", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short"
+      })
+      .toUpperCase();
+    setText("hero-today-date", dateLabel);
+
+    const plate = document.getElementById("hero-feature");
+    if (!plate) return;
+    plate.replaceChildren();
+
+    const featured = getTodaysBestProduct();
+    if (!featured) return;
+
+    plate.dataset.quickview = featured.id;
+
+    const media = document.createElement("div");
+    media.className = "plate-media";
+    media.style.position = "relative";
+    appendPhoto(featured, media);
+
+    const meta = document.createElement("figcaption");
+    meta.className = "plate-meta";
 
     const info = document.createElement("div");
-    const name = document.createElement("div");
-    name.className = "arch-name";
-    name.textContent = featured.name;
+
+    const kickerRow = document.createElement("div");
+    kickerRow.className = "plate-kicker-row";
+    if (featured.inStock) {
+      const dot = document.createElement("span");
+      dot.className = "plate-live-dot";
+      kickerRow.appendChild(dot);
+    }
+    const kicker = document.createElement("span");
+    kicker.className = "plate-kicker";
+    kicker.textContent = featured.inStock ? "Today's Best • In Stock" : "Signature Selection";
+    kickerRow.appendChild(kicker);
+
+    const title = document.createElement("div");
+    title.className = "plate-title";
+    title.textContent = featured.name;
+
     const price = document.createElement("span");
-    price.className = "arch-price tabular";
+    price.className = "plate-price tabular";
     price.textContent = `${CONFIG.currency}${featured.price}`;
-    info.append(name, price);
+    info.append(kickerRow, title, price);
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "arch-add-btn";
-    btn.dataset.action = "add";
-    btn.dataset.id = featured.id;
-    btn.textContent = "Add +";
-
-    caption.append(info, btn);
-    arch.append(scrim, ribbon, caption);
+    meta.append(info, makeQtyControl(featured));
+    plate.append(media, meta);
   }
 
   function renderCategories() {
     const wrap = document.getElementById("category-tabs");
+    if (!wrap) return;
     wrap.replaceChildren();
+
     const cats = ["All", ...new Set(products.map((p) => p.category).filter(Boolean))];
+    if (!cats.includes(activeCategory)) activeCategory = "All";
+
     cats.forEach((c) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `tab-btn${c === activeCategory ? " active" : ""}`;
       btn.dataset.cat = c;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(c === activeCategory));
       btn.textContent = c;
       wrap.appendChild(btn);
     });
@@ -250,6 +432,7 @@
 
   function renderProducts() {
     const grid = document.getElementById("product-grid");
+    if (!grid) return;
     grid.replaceChildren();
 
     const list = products.filter((p) => {
@@ -262,7 +445,7 @@
       return okCat && okSearch;
     });
 
-    document.getElementById("item-count").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
+    setText("item-count", `${list.length} item${list.length === 1 ? "" : "s"}`);
 
     if (!list.length) {
       const p = document.createElement("p");
@@ -275,29 +458,6 @@
     const frag = document.createDocumentFragment();
     list.forEach((item) => frag.appendChild(makeCard(item)));
     grid.appendChild(frag);
-  }
-
-  function appendPhoto(p, wrap) {
-    if (p.image) {
-      const img = document.createElement("img");
-      img.src = p.image;
-      img.alt = p.name;
-      img.loading = "lazy";
-      img.referrerPolicy = "no-referrer";
-      img.addEventListener("error", () => {
-        img.remove();
-        const fb = document.createElement("span");
-        fb.className = "img-fallback";
-        fb.textContent = p.name.charAt(0).toUpperCase();
-        wrap.appendChild(fb);
-      });
-      wrap.appendChild(img);
-    } else {
-      const fb = document.createElement("span");
-      fb.className = "img-fallback";
-      fb.textContent = p.name.charAt(0).toUpperCase();
-      wrap.appendChild(fb);
-    }
   }
 
   function makeCard(p) {
@@ -390,27 +550,74 @@
 
   function openQuickView(id) {
     const p = products.find((item) => item.id === id);
-    if (!p) return;
+    const modal = document.getElementById("quickview-modal");
+    if (!p || !modal) return;
     activeQuickViewId = id;
 
     const wrap = document.getElementById("qv-img-wrap");
-    wrap.replaceChildren();
-    appendPhoto(p, wrap);
+    const sheet = modal.querySelector(".quickview-sheet");
+    const oldThumbs = sheet ? sheet.querySelector(".qv-thumbs") : null;
+    if (oldThumbs) oldThumbs.remove();
 
-    document.getElementById("qv-cat").textContent = p.category;
-    document.getElementById("qv-title").textContent = p.name;
-    document.getElementById("qv-desc").textContent = p.description;
-    document.getElementById("qv-price").textContent = `${CONFIG.currency}${p.price}`;
-    document.getElementById("qv-action").replaceChildren(makeQtyControl(p));
+    const media = p.media && p.media.length ? p.media : [];
+    const renderMain = (idx) => {
+      if (!wrap) return;
+      wrap.replaceChildren();
+      if (!media.length) {
+        const fb = document.createElement("span");
+        fb.className = "img-fallback";
+        fb.textContent = p.name.charAt(0).toUpperCase();
+        wrap.appendChild(fb);
+        return;
+      }
+      const node = createMediaNode(media[idx], p.name, true);
+      if (node.tagName === "VIDEO") node.controls = true;
+      wrap.appendChild(node);
+    };
 
-    document.getElementById("quickview-modal").classList.remove("hidden");
+    renderMain(0);
+
+    if (wrap && media.length > 1) {
+      const strip = document.createElement("div");
+      strip.className = "qv-thumbs";
+      media.forEach((m, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `qv-thumb${i === 0 ? " active" : ""}`;
+        b.appendChild(createMediaNode(m, p.name, false));
+        b.addEventListener("click", () => {
+          strip.querySelectorAll(".qv-thumb").forEach((t, ti) =>
+            t.classList.toggle("active", ti === i)
+          );
+          renderMain(i);
+        });
+        strip.appendChild(b);
+      });
+      wrap.after(strip);
+    }
+
+    setText("qv-cat", p.category);
+    setText("qv-title", p.name);
+    setText("qv-desc", p.description);
+    setText("qv-price", `${CONFIG.currency}${p.price}`);
+
+    const actionWrap = document.getElementById("qv-action");
+    if (actionWrap) actionWrap.replaceChildren(makeQtyControl(p));
+
+    modal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
 
   function closeQuickView() {
     activeQuickViewId = null;
-    document.getElementById("quickview-modal").classList.add("hidden");
-    if (document.getElementById("checkout-modal").classList.contains("hidden")) {
+    const modal = document.getElementById("quickview-modal");
+    if (modal) {
+      modal.querySelectorAll("video").forEach((v) => v.pause());
+      modal.classList.add("hidden");
+    }
+
+    const checkout = document.getElementById("checkout-modal");
+    if (!checkout || checkout.classList.contains("hidden")) {
       document.body.style.overflow = "";
     }
   }
@@ -418,18 +625,25 @@
   function changeQty(id, delta, source = "grid") {
     const item = products.find((p) => p.id === id);
     if (!item || !item.inStock) return;
+
     const next = Math.min(25, (cart[id] || 0) + delta);
-    if (next <= 0) delete cart[id];
-    else {
+    if (next <= 0) {
+      delete cart[id];
+    } else {
       cart[id] = next;
-      if (source !== "checkout" && delta > 0 && next === 1) toast(`Added ${item.name}`);
+      if (source !== "checkout" && delta > 0 && next === 1) {
+        toast(`Added ${item.name}`);
+      }
     }
+
     saveCart();
+    renderHeroFeature();
     renderProducts();
     renderCartBar();
 
     if (activeQuickViewId === id) {
-      document.getElementById("qv-action").replaceChildren(makeQtyControl(item));
+      const actionWrap = document.getElementById("qv-action");
+      if (actionWrap) actionWrap.replaceChildren(makeQtyControl(item));
     }
     if (source === "checkout") {
       if (!getTotals().items.length) closeModal();
@@ -447,13 +661,19 @@
   }
 
   function saveCart() {
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch {
+      // Ignore storage quota errors
+    }
   }
 
   function cleanCart() {
     const valid = new Set(products.filter((p) => p.inStock).map((p) => p.id));
     Object.keys(cart).forEach((id) => {
-      if (!valid.has(id) || typeof cart[id] !== "number" || cart[id] <= 0) delete cart[id];
+      if (!valid.has(id) || typeof cart[id] !== "number" || cart[id] <= 0) {
+        delete cart[id];
+      }
     });
     saveCart();
   }
@@ -476,13 +696,15 @@
   function renderCartBar() {
     const { count, total } = getTotals();
     const bar = document.getElementById("cart-bar");
+    if (!bar) return;
+
     if (!count) {
       bar.classList.add("hidden");
       return;
     }
     bar.classList.remove("hidden");
-    document.getElementById("cart-count").textContent = `${count} item${count > 1 ? "s" : ""}`;
-    document.getElementById("cart-total").textContent = `${CONFIG.currency}${total}`;
+    setText("cart-count", `${count} item${count > 1 ? "s" : ""}`);
+    setText("cart-total", `${CONFIG.currency}${total}`);
   }
 
   function makeOrderRef() {
@@ -496,38 +718,41 @@
     closeQuickView();
     orderRef = makeOrderRef();
     syncModal();
-    document.getElementById("checkout-modal").classList.remove("hidden");
+
+    const modal = document.getElementById("checkout-modal");
+    if (modal) modal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
 
   function syncModal() {
     const { total, items } = getTotals();
-    document.getElementById("order-ref").textContent = `#${orderRef}`;
+    setText("order-ref", `#${orderRef}`);
 
     const box = document.getElementById("modal-items");
-    box.replaceChildren();
+    if (box) {
+      box.replaceChildren();
+      items.forEach((it) => {
+        const row = document.createElement("div");
+        row.className = "modal-row";
 
-    items.forEach((it) => {
-      const row = document.createElement("div");
-      row.className = "modal-row";
+        const label = document.createElement("span");
+        label.textContent = `${it.name} (${CONFIG.currency}${it.price})`;
 
-      const label = document.createElement("span");
-      label.textContent = `${it.name} (${CONFIG.currency}${it.price})`;
+        const right = document.createElement("div");
+        right.className = "modal-row-right";
 
-      const right = document.createElement("div");
-      right.className = "modal-row-right";
+        const sub = document.createElement("strong");
+        sub.className = "tabular";
+        sub.textContent = `${CONFIG.currency}${it.price * it.qty}`;
 
-      const sub = document.createElement("strong");
-      sub.className = "tabular";
-      sub.textContent = `${CONFIG.currency}${it.price * it.qty}`;
+        right.append(makeQtyControl(it), sub);
+        row.append(label, right);
+        box.appendChild(row);
+      });
+    }
 
-      right.append(makeQtyControl(it), sub);
-      row.append(label, right);
-      box.appendChild(row);
-    });
-
-    document.getElementById("modal-total").textContent = `${CONFIG.currency}${total}`;
-    document.getElementById("upi-amount-label").textContent = `Pay ${CONFIG.currency}${total} via UPI`;
+    setText("modal-total", `${CONFIG.currency}${total}`);
+    setText("upi-amount-label", `Pay ${CONFIG.currency}${total} via UPI`);
 
     const params = new URLSearchParams({
       pa: CONFIG.upiId,
@@ -537,13 +762,17 @@
       cu: "INR"
     });
     const uri = `upi://pay?${params.toString()}`;
-    document.getElementById("upi-link").href = uri;
-    document.getElementById("upi-qr").src =
-      `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=${encodeURIComponent(uri)}`;
+    setHref("upi-link", uri);
+
+    const qr = document.getElementById("upi-qr");
+    if (qr) {
+      qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=${encodeURIComponent(uri)}`;
+    }
   }
 
   function closeModal() {
-    document.getElementById("checkout-modal").classList.add("hidden");
+    const modal = document.getElementById("checkout-modal");
+    if (modal) modal.classList.add("hidden");
     document.body.style.overflow = "";
   }
 
@@ -551,8 +780,11 @@
     const { total, items } = getTotals();
     if (!items.length) return;
 
-    const name = safeText(document.getElementById("customer-name").value, 80);
-    const addr = safeText(document.getElementById("customer-address").value, 160);
+    const nameEl = document.getElementById("customer-name");
+    const addrEl = document.getElementById("customer-address");
+    const name = safeText(nameEl ? nameEl.value : "", 80);
+    const addr = safeText(addrEl ? addrEl.value : "", 160);
+
     if (!name || !addr) {
       toast("Please enter your name and Ahmedabad delivery area.");
       return;
@@ -569,13 +801,20 @@
       `Delivery Area (Ahmedabad): ${addr}`
     ];
 
-    const date = document.getElementById("delivery-date").value;
-    const notes = safeText(document.getElementById("order-notes").value, 140);
+    const dateEl = document.getElementById("delivery-date");
+    const notesEl = document.getElementById("order-notes");
+    const date = dateEl ? dateEl.value : "";
+    const notes = safeText(notesEl ? notesEl.value : "", 140);
+
     if (date) lines.push(`Preferred Date: ${date}`);
     if (notes) lines.push(`Note: ${notes}`);
 
-    const phone = CONFIG.whatsappNumber.replace(/\D/g, "");
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    const phone = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+    window.open(
+      `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   }
 
   async function copyUpi() {
@@ -589,59 +828,77 @@
 
   function toast(msg) {
     const el = document.getElementById("toast");
+    if (!el) return;
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
+  function on(id, event, handler) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(event, handler);
+  }
+
   function bindEvents() {
-    document.getElementById("hero-arch").addEventListener("click", (e) => {
+    on("hero-feature", "click", (e) => {
       const btn = e.target.closest("button[data-action]");
       if (btn) {
-        changeQty(btn.dataset.id, 1, "grid");
+        if (btn.dataset.action === "add" || btn.dataset.action === "inc") {
+          changeQty(btn.dataset.id, 1, "grid");
+        } else if (btn.dataset.action === "dec") {
+          changeQty(btn.dataset.id, -1, "grid");
+        }
         return;
       }
-      if (e.currentTarget.dataset.quickview) openQuickView(e.currentTarget.dataset.quickview);
+      const plate = e.currentTarget;
+      if (plate.dataset.quickview) openQuickView(plate.dataset.quickview);
     });
 
-    document.getElementById("product-grid").addEventListener("click", (e) => {
+    on("product-grid", "click", (e) => {
       const btn = e.target.closest("button[data-action]");
       if (btn) {
-        if (btn.dataset.action === "add" || btn.dataset.action === "inc") changeQty(btn.dataset.id, 1, "grid");
-        if (btn.dataset.action === "dec") changeQty(btn.dataset.id, -1, "grid");
+        if (btn.dataset.action === "add" || btn.dataset.action === "inc") {
+          changeQty(btn.dataset.id, 1, "grid");
+        } else if (btn.dataset.action === "dec") {
+          changeQty(btn.dataset.id, -1, "grid");
+        }
         return;
       }
       const qv = e.target.closest("[data-quickview]");
       if (qv) openQuickView(qv.dataset.quickview);
     });
 
-    document.getElementById("qv-action").addEventListener("click", (e) => {
+    on("qv-action", "click", (e) => {
       const btn = e.target.closest("button[data-action]");
       if (!btn) return;
-      if (btn.dataset.action === "add" || btn.dataset.action === "inc") changeQty(btn.dataset.id, 1, "quickview");
-      if (btn.dataset.action === "dec") changeQty(btn.dataset.id, -1, "quickview");
+      if (btn.dataset.action === "add" || btn.dataset.action === "inc") {
+        changeQty(btn.dataset.id, 1, "quickview");
+      } else if (btn.dataset.action === "dec") {
+        changeQty(btn.dataset.id, -1, "quickview");
+      }
     });
 
-    document.getElementById("modal-items").addEventListener("click", (e) => {
+    on("modal-items", "click", (e) => {
       const btn = e.target.closest("button[data-action]");
       if (!btn) return;
       if (btn.dataset.action === "inc") changeQty(btn.dataset.id, 1, "checkout");
       if (btn.dataset.action === "dec") changeQty(btn.dataset.id, -1, "checkout");
     });
 
-    document.getElementById("open-checkout-btn").addEventListener("click", openModal);
-    document.getElementById("close-modal-btn").addEventListener("click", closeModal);
-    document.getElementById("close-qv-btn").addEventListener("click", closeQuickView);
-    document.getElementById("send-wa-btn").addEventListener("click", sendWhatsApp);
-    document.getElementById("copy-upi-btn").addEventListener("click", copyUpi);
+    on("open-checkout-btn", "click", openModal);
+    on("close-modal-btn", "click", closeModal);
+    on("close-qv-btn", "click", closeQuickView);
+    on("send-wa-btn", "click", sendWhatsApp);
+    on("copy-upi-btn", "click", copyUpi);
 
-    document.getElementById("checkout-modal").addEventListener("click", (e) => {
+    on("checkout-modal", "click", (e) => {
       if (e.target.id === "checkout-modal") closeModal();
     });
-    document.getElementById("quickview-modal").addEventListener("click", (e) => {
+    on("quickview-modal", "click", (e) => {
       if (e.target.id === "quickview-modal") closeQuickView();
     });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeQuickView();
@@ -649,12 +906,12 @@
       }
     });
 
-    document.getElementById("search-input").addEventListener("input", (e) => {
+    on("search-input", "input", (e) => {
       searchTerm = e.target.value.trim().toLowerCase();
       renderProducts();
     });
 
-    document.getElementById("category-tabs").addEventListener("click", (e) => {
+    on("category-tabs", "click", (e) => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
       activeCategory = btn.dataset.cat;

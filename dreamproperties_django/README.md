@@ -5,14 +5,14 @@ Public website plus a private **Broker Desk**: a dashboard, a lead pipeline and 
 ## Run it on your computer
 ```bash
 python -m venv venv
-source venv/bin/activate              # Windows: venv\Scripts\activate
+source venv/bin/activate             
 pip install -r requirements.txt
 python manage.py makemigrations properties
 python manage.py migrate
-python manage.py createsuperuser      # this is your login: choose a long password
-python manage.py seed_demo            # optional: sample areas and listings
-python manage.py seed_leads           # optional: demo leads and visitor activity for the dashboard
-python manage.py test                 # run the checks
+python manage.py createsuperuser      
+python manage.py seed_demo           
+python manage.py seed_leads           
+python manage.py test                 
 python manage.py runserver
 ```
 - Website: http://127.0.0.1:8000/

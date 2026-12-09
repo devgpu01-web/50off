@@ -11,24 +11,19 @@ const CONFIG = deepFreeze({
   ownerName: "Bushra Patel",
   brandMonogram: "B",
   locationBadge: "Ahmedabad • Certified Home Baker",
-  heroHeadline: "Freshly baked at home, delivered across Ahmedabad.",
   tagline: "Certified home baker with 500+ orders completed Alhamdulillah. Crafted fresh to order with all-over Ahmedabad delivery.",
-  statsBadge: "500+ Orders Completed",
-  deliveryNote: "Delivery All Over Ahmedabad",
-  accentColor: "#8b4528",
+  statsBadge: "500+ Orders",
+  deliveryNote: "All Ahmedabad",
   currency: "₹",
 
-  // Replace with Bushra's WhatsApp number (country code + 10 digits, no '+')
-  whatsappNumber: "919773423956",
+  // 1. PUT YOUR SUPABASE URL & PUBLISHABLE KEY HERE
+  supabaseUrl: "https://xxynhzipqomusgtrjuxv.supabase.co",
+  supabaseAnonKey: "sb_publishable_CLjZNsPhjuNnHRRn2W2OlA_bxieX052",
 
-  // Replace with Bushra's verified UPI ID and merchant name
+  // 2. BUSHRA'S WHATSAPP & UPI DETAILS
+  whatsappNumber: "919773423956",
   upiId: "bakeincare@okaxis",
   upiMerchantName: "Bake Incare",
-
-  // Paste Bushra's single-tab "Publish to web -> CSV" Google Sheet URL here.
-  // Must start with https://docs.google.com/spreadsheets/
-  // Leave "" to fall back to local products.json during testing.
-  googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSs9Bom4IIcfuXM7OFLbik8xBxYyE6kKc2GvmUiBsPGlcVkfZxSY9RmIqqXx1NWKjPPSLKQm00RdaJs/pub?gid=0&single=true&output=csv",
 
   links: [
     {
@@ -46,11 +41,6 @@ const CONFIG = deepFreeze({
       title: "Instagram (@bake_incare)",
       subtitle: "Daily bakes, reviews & 500+ order highlights",
       url: "https://instagram.com/bake_incare"
-    },
-    {
-      title: "Ahmedabad Delivery & Studio Info",
-      subtitle: "All-over Ahmedabad home delivery",
-      url: "index.html#delivery-info"
     }
   ],
 

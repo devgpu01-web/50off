@@ -2,7 +2,6 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.text import slugify
-import builtins
 
 from .utils import format_inr, price_per_sqft
 
@@ -163,8 +162,8 @@ class Inquiry(models.Model):
     def __str__(self):
         return f"{self.name} ({self.interest})"
 
-    @builtins.property
     def is_open(self):
+        """Not a @property: this class has a field called `property`, which would shadow the decorator."""
         return self.status not in ("won", "lost")
 
 

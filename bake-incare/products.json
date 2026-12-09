@@ -5,7 +5,7 @@
     "category": "Cakes",
     "price": 680,
     "inStock": true,
-    "description": "Rich dark chocolate ganache layered over soft cocoa sponge. Baked fresh to order.",
+    "description": "Rich 54% dark chocolate ganache layered over moist home-baked cocoa sponge.",
     "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -14,7 +14,7 @@
     "category": "Brownies",
     "price": 490,
     "inStock": true,
-    "description": "Dense, fudgy chocolate brownies topped with crunchy walnuts.",
+    "description": "Crinkle-top dark chocolate brownies folded with roasted walnuts.",
     "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -23,7 +23,7 @@
     "category": "Jars",
     "price": 250,
     "inStock": true,
-    "description": "Creamy cheesecake layers with spiced caramelized biscuit crumble.",
+    "description": "Whipped cream cheese mousse layered with spiced caramelized biscuit crumble.",
     "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -32,7 +32,7 @@
     "category": "Cupcakes",
     "price": 340,
     "inStock": false,
-    "description": "Hand-piped cupcakes made in small batches for birthdays and gifting.",
+    "description": "Hand-piped small-batch cupcakes crafted for birthdays and gifting.",
     "image": "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=800&q=80"
   }
 ]

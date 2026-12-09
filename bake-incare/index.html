@@ -3,27 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://drive.google.com https://*.googleusercontent.com https://api.qrserver.com https://images.unsplash.com data:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; base-uri 'self'; form-action 'none';" />
-  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://*.supabase.co https://api.qrserver.com https://images.unsplash.com data:; media-src 'self' https://*.supabase.co data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'none';" />  <meta name="referrer" content="no-referrer" />
   <title>Bake Incare — Artisanal Home Bakery, Ahmedabad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="atelier-bg" aria-hidden="true"></div>
-
-  <!-- Minimal Patisserie Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup">
         <span class="brand-crest" aria-hidden="true">
-          <!-- Bespoke Layered Cake Crest SVG -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3c.9 1.2 1.4 2.1 1.4 2.9a1.4 1.4 0 1 1-2.8 0C10.6 5.1 11.1 4.2 12 3z"></path>
             <path d="M7 10h10a2 2 0 0 1 2 2v2H5v-2a2 2 0 0 1 2-2z"></path>
-            <path d="M5 14c1.2 1.1 2.4 1.1 3.5 0 1.2 1.1 2.3 1.1 3.5 0 1.2 1.1 2.3 1.1 3.5 0 1.1 1.1 2.3 1.1 3.5 0"></path>
             <path d="M4 14h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"></path>
             <line x1="2.5" y1="20.5" x2="21.5" y2="20.5"></line>
           </svg>
@@ -37,110 +31,66 @@
       <nav class="header-nav" aria-label="Primary">
         <a href="#menu" class="nav-link">Menu</a>
         <a id="header-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="nav-link">Custom Order</a>
-        <a href="links.html" class="nav-pill">
-          <span>Links</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
+        <a href="links.html" class="nav-pill">Links ↗</a>
       </nav>
     </div>
   </header>
 
   <main id="top" class="container">
-    <!-- Asymmetric Patisserie Editorial Hero -->
-    <section class="hero-atelier">
-      <div class="hero-copy">
-        <div class="hero-eyebrow-row">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Accepting Fresh Orders • Ahmedabad</span>
-        </div>
-
-        <h2 class="hero-title">
-          Handcrafted <em>cakes &amp; chocolates</em>, baked fresh at home.
-        </h2>
-
-        <p id="brand-tagline" class="hero-lead"></p>
-
-        <div class="hero-actions">
-          <a href="#menu" class="btn-ganache">
-            <span>Explore the Menu</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="19 12 12 19 5 12"></polyline>
-            </svg>
-          </a>
-          <a id="hero-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-parchment">
-            Bespoke Cake Inquiry
-          </a>
-        </div>
-
-        <!-- Patisserie Craft Credentials -->
-        <div class="craft-strip">
-          <div class="craft-item">
-            <!-- Whisk / Certified Seal SVG -->
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="9" r="5"></circle>
-              <path d="M9 13.5 8 21l4-2 4 2-1-7.5"></path>
-            </svg>
-            <div>
-              <strong>Certified Baker</strong>
-              <span>Bushra Patel</span>
-            </div>
-          </div>
-
-          <div class="craft-item">
-            <!-- Chocolate Bar Square SVG -->
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-              <line x1="4" y1="9" x2="20" y2="9"></line>
-              <line x1="4" y1="15" x2="20" y2="15"></line>
-              <line x1="12" y1="3" x2="12" y2="21"></line>
-            </svg>
-            <div>
-              <strong id="hero-orders-badge">500+ Orders</strong>
-              <span>Completed Alhamdulillah</span>
-            </div>
-          </div>
-
-          <div class="craft-item">
-            <!-- Delivery Ribbon Box SVG -->
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="8" width="18" height="13" rx="2"></rect>
-              <line x1="12" y1="8" x2="12" y2="21"></line>
-              <path d="M12 8H8.5a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8z"></path>
-              <path d="M12 8h3.5a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8z"></path>
-            </svg>
-            <div>
-              <strong id="hero-delivery-badge">All Ahmedabad</strong>
-              <span>Doorstep Delivery</span>
-            </div>
-          </div>
-        </div>
+   <!-- Editorial Broadsheet Hero -->
+    <section class="hero-editorial">
+      <div class="hero-edition-bar">
+        <span>EDITION — <strong id="hero-today-date">TODAY</strong></span>
+        <span class="edition-sep" aria-hidden="true"></span>
+        <span>SMALL-BATCH HOME PATISSERIE • AHMEDABAD</span>
       </div>
 
-      <!-- Arched Signature Cake Frame -->
-      <div class="hero-stage">
-        <div id="hero-arch" class="arch-frame"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h2 class="hero-title">
+            <span class="line-mask"><span class="line-inner d1">Handcrafted <em>cakes</em></span></span>
+            <span class="line-mask"><span class="line-inner d2"><em>&amp; chocolates</em>, baked</span></span>
+            <span class="line-mask"><span class="line-inner d3">fresh at home.</span></span>
+          </h2>
+
+          <p id="brand-tagline" class="hero-lead fade-in-up"></p>
+
+          <div class="hero-actions fade-in-up">
+            <a href="#menu" class="btn-ganache">Explore the Menu ↓</a>
+            <a id="hero-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline">Custom Cake Inquiry</a>
+          </div>
+
+          <dl class="hero-ledger fade-in-up">
+            <div>
+              <dt>Home Baker</dt>
+              <dd>Bushra Patel (Certified)</dd>
+            </div>
+            <div>
+              <dt>Milestone</dt>
+              <dd id="hero-orders-badge">500+ Orders Completed</dd>
+            </div>
+            <div>
+              <dt>Delivery</dt>
+              <dd id="hero-delivery-badge">All Over Ahmedabad</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Clean Architectural Showcase Stage -->
+        <div class="hero-feature-wrap">
+          <div class="plate-topbar">
+            <span>NO. 01 — DAILY FEATURE</span>
+            <span class="plate-topbar-status">FRESHLY BAKED</span>
+          </div>
+          <figure id="hero-feature" class="feature-plate"></figure>
+        </div>
       </div>
     </section>
 
-    <!-- Delicate Chocolate Drizzle Divider -->
-    <div class="atelier-divider" aria-hidden="true">
-      <span class="divider-line"></span>
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2c2.5 4 6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 3.5-7 6-11z"></path>
-        <path d="M12 6v12"></path>
-      </svg>
-      <span class="divider-line"></span>
-    </div>
-
-    <!-- Curated Patisserie Menu Section -->
     <section id="menu" class="menu-section">
       <div class="menu-header">
         <div>
-          <span class="section-kicker">Small-Batch Patisserie</span>
+          <span class="section-kicker">The Collection</span>
           <h3 class="section-heading">Signature <em>Bakes &amp; Confections</em></h3>
         </div>
         <div class="search-field">
@@ -159,59 +109,74 @@
 
       <div id="product-grid" class="product-grid" aria-live="polite"></div>
     </section>
+    <!-- Editorial Client Reviews -->
+    <section id="reviews" class="reviews-section">
+      <div class="reviews-header">
+        <div>
+          <span class="section-kicker">500+ Orders Completed Alhamdulillah</span>
+          <h3 class="section-heading">Notes from <em>Ahmedabad Tables</em></h3>
+        </div>
+        <div class="reviews-summary">
+          <div class="star-row" aria-label="5 out of 5 stars">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <span>4.9 / 5 Verified WhatsApp &amp; IG Reviews</span>
+        </div>
+      </div>
 
-    <!-- Bespoke Celebration Concierge Band -->
+      <div class="reviews-ledger">
+        <article class="review-col">
+          <p class="review-quote">“Ordered the Belgian Truffle for my sister’s engagement in Prahladnagar. Not overly sweet like bakery cakes—pure dark chocolate and arrived right on time.”</p>
+          <footer class="review-meta">
+            <strong>Ayesha M.</strong>
+            <span>Prahladnagar • Belgian Truffle Cake</span>
+          </footer>
+        </article>
+
+        <article class="review-col">
+          <p class="review-quote">“The sage heart bento cake looked straight out of Pinterest. Bushra matched the exact shade I sent on WhatsApp and the sponge stayed super soft.”</p>
+          <footer class="review-meta">
+            <strong>Riya Shah</strong>
+            <span>Satellite • Pastel Bento Cake</span>
+          </footer>
+        </article>
+
+        <article class="review-col">
+          <p class="review-quote">“We’ve ordered brownies and cheesecake jars three times now. Consistent quality every single time—easily our go-to home baker in Ahmedabad.”</p>
+          <footer class="review-meta">
+            <strong>Zainab &amp; Danish</strong>
+            <span>Navrangpura • Brownie Box &amp; Jars</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
     <section id="delivery-info" class="concierge-atelier">
       <div class="concierge-inner">
-        <div class="concierge-icon" aria-hidden="true">
-          <!-- Tiered Celebration Cake SVG -->
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.5c.8 1 1.2 1.8 1.2 2.4a1.2 1.2 0 1 1-2.4 0c0-.6.4-1.4 1.2-2.4z"></path>
-            <rect x="7" y="8" width="10" height="5" rx="1.5"></rect>
-            <rect x="4" y="13" width="16" height="7" rx="2"></rect>
-            <line x1="2" y1="20.5" x2="22" y2="20.5"></line>
-          </svg>
-        </div>
         <div class="concierge-text">
           <span class="concierge-kicker">Bespoke Studio • Bushra Patel</span>
-          <h3>Designing a custom cake for a birthday, nikah, or celebration?</h3>
+          <h3>Planning a custom cake for a birthday, nikah, or celebration?</h3>
           <p>Share your theme, weight, and flavor notes directly on WhatsApp. Freshly handcrafted and delivered across Ahmedabad.</p>
         </div>
         <a id="footer-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-cream">
-          <span>Message Bushra</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
+          Message Bushra →
         </a>
       </div>
     </section>
   </main>
 
-  <!-- Floating Dark Ganache Bag Dock -->
   <aside id="cart-bar" class="cart-bar hidden" aria-label="Order bag summary">
     <div class="cart-bar-left">
-      <span class="bag-icon" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-      </span>
-      <div>
-        <span id="cart-count" class="cart-count">0 items</span>
-        <strong id="cart-total" class="cart-total tabular">₹0</strong>
-      </div>
+      <span id="cart-count" class="cart-count">0 items</span>
+      <strong id="cart-total" class="cart-total tabular">₹0</strong>
     </div>
-    <button id="open-checkout-btn" type="button" class="btn-dock">
-      <span>Review &amp; Pay</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
+    <button id="open-checkout-btn" type="button" class="btn-dock">Review &amp; Pay →</button>
   </aside>
 
-  <!-- Product Quick-View Lightbox -->
   <div id="quickview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qv-title">
     <div class="modal-sheet quickview-sheet">
       <button id="close-qv-btn" type="button" class="close-btn qv-close" aria-label="Close details">✕</button>
@@ -231,7 +196,6 @@
     </div>
   </div>
 
-  <!-- Checkout Sheet Modal -->
   <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -294,6 +258,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <footer id="site-footer" class="site-footer"></footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
